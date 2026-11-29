@@ -1,25 +1,27 @@
 /**
- * Marca de club-lealtad («Tarjeta negra»): isotipo y logotipo para el sitio,
- * el panel del dueño y la plataforma. Los archivos y las reglas de uso están
- * en `marca/` (raíz del repo). El logotipo necesita la fuente Fredoka
- * (`@fontsource-variable/fredoka`) cargada en la pantalla que lo use.
+ * Marca de club-lealtad («Tarjeta negra», paleta lila, lima y violeta de nov
+ * 2026): isotipo y logotipo para el sitio, el panel del dueño y la plataforma.
+ * Los archivos y las reglas de uso están en `marca/` (raíz del repo). El
+ * logotipo necesita la fuente DM Sans (`@fontsource-variable/dm-sans`)
+ * cargada en la pantalla que lo use.
  *
  * El ícono de cada club (tarjeta y panel en el celular) lleva la marca del
  * negocio, no esta.
  */
 
 export const COLORES_CLUB = {
-  noche: '#120A2A',
-  lima: '#C6FF3D',
-  coral: '#FF5B3A',
-  violeta: '#6C3BFF',
-  crema: '#FFF6EA',
+  /** Gris carbón: texto y la tarjeta del isotipo. Solo para detalles. */
+  tinta: '#26252B',
+  lima: '#DEEF5D',
+  violeta: '#6C63F0',
+  lila: '#E3C2F3',
+  claro: '#FBFBFA',
 } as const;
 
 /**
- * Isotipo, versión reducida para tamaños chicos: tarjeta negra con filo lima,
- * tres sellos y el premio en coral, con otra tarjeta coral detrás. `oscuro`
- * aclara un poco la tarjeta para que se distinga sobre fondos noche.
+ * Isotipo, versión reducida para tamaños chicos: tarjeta gris carbón con filo
+ * lima, tres sellos y el premio en lila, con otra tarjeta violeta detrás.
+ * `oscuro` pone en lila la tarjeta de atrás, para fondos violeta.
  */
 export function IsotipoClub({
   tam = 36,
@@ -30,7 +32,7 @@ export function IsotipoClub({
   oscuro?: boolean;
   className?: string;
 }) {
-  const { lima, coral, noche } = COLORES_CLUB;
+  const { lima, violeta, lila, tinta } = COLORES_CLUB;
   return (
     <svg className={className} width={tam} height={tam} viewBox="0 0 100 100" aria-hidden="true">
       <rect
@@ -39,7 +41,7 @@ export function IsotipoClub({
         width="64"
         height="44"
         rx="10"
-        fill={coral}
+        fill={oscuro ? lila : violeta}
         transform="rotate(10 52 40)"
       />
       <g transform="rotate(-7 49 56)">
@@ -49,14 +51,14 @@ export function IsotipoClub({
           width="72.2"
           height="50.2"
           rx="10.2"
-          fill={oscuro ? '#1E1440' : noche}
+          fill={tinta}
           stroke={lima}
           strokeWidth="1.8"
         />
         <rect x="29" y="36" width="17" height="17" rx="4.5" fill={lima} />
         <rect x="52" y="36" width="17" height="17" rx="4.5" fill={lima} />
         <rect x="29" y="59" width="17" height="17" rx="4.5" fill={lima} />
-        <rect className="pr" x="52" y="59" width="17" height="17" rx="4.5" fill={coral} />
+        <rect className="pr" x="52" y="59" width="17" height="17" rx="4.5" fill={lila} />
       </g>
     </svg>
   );
@@ -74,7 +76,7 @@ export function LogotipoClub({
   tam?: number;
   sobre?: 'claro' | 'oscuro';
 }) {
-  const { noche, crema, coral, lima } = COLORES_CLUB;
+  const { tinta, violeta, lima } = COLORES_CLUB;
   return (
     <span
       role="img"
@@ -83,12 +85,12 @@ export function LogotipoClub({
         display: 'inline-flex',
         alignItems: 'center',
         gap: Math.round(tam * 0.38),
-        fontFamily: "'Fredoka Variable', 'Fredoka', ui-sans-serif, system-ui, sans-serif",
-        fontWeight: 600,
+        fontFamily: "'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif",
+        fontWeight: 700,
         fontSize: tam,
-        letterSpacing: '-0.01em',
+        letterSpacing: '-0.02em',
         lineHeight: 1,
-        color: sobre === 'claro' ? noche : crema,
+        color: sobre === 'claro' ? tinta : '#FFFFFF',
         whiteSpace: 'nowrap',
       }}
     >
@@ -101,7 +103,7 @@ export function LogotipoClub({
             width: '.2em',
             height: '.2em',
             borderRadius: '.05em',
-            background: sobre === 'claro' ? coral : lima,
+            background: sobre === 'claro' ? violeta : lima,
             margin: '0 .07em',
             verticalAlign: '.14em',
           }}

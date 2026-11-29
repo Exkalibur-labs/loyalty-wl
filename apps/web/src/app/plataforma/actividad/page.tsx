@@ -85,11 +85,11 @@ export default async function ActividadPage() {
             key={String(etiqueta)}
             className="rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white p-5"
           >
-            <p className="text-[14px] font-semibold text-[#5A4F63]">{etiqueta}</p>
+            <p className="text-[14px] font-semibold text-[#55545C]">{etiqueta}</p>
             <p className="mt-1 font-display text-[34px] leading-none font-semibold text-ink tabular-nums">
               {num(Number(valor))}
             </p>
-            <p className="mt-2 text-[13px] text-[#5A4F63]">{contexto}</p>
+            <p className="mt-2 text-[13px] text-[#55545C]">{contexto}</p>
           </div>
         ))}
       </div>
@@ -102,7 +102,7 @@ export default async function ActividadPage() {
           contador={llamar.length > 0 ? String(llamar.length) : undefined}
         >
           {llamar.length === 0 ? (
-            <p className="text-[15px] text-[#5A4F63]">
+            <p className="text-[15px] text-[#55545C]">
               Todos los clubes vivos tienen uso. Nadie que llamar hoy.
             </p>
           ) : (
@@ -150,7 +150,7 @@ export default async function ActividadPage() {
       <div className="mt-6 overflow-x-auto rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white">
         <table className="w-full min-w-[720px] text-left text-[14px]">
           <caption className="sr-only">Uso de cada club</caption>
-          <thead className="text-[13px] text-[#5A4F63]">
+          <thead className="text-[13px] text-[#55545C]">
             <tr className="border-b border-[#EFE3D3]">
               <th scope="col" className="px-4 py-3 font-semibold">
                 Club
@@ -189,12 +189,12 @@ export default async function ActividadPage() {
                   {motivo && (
                     <span
                       aria-hidden="true"
-                      className="ml-2 inline-block size-2 rounded-full bg-[#FF5B3A] align-middle"
+                      className="ml-2 inline-block size-2 rounded-full bg-[#26252B] align-middle"
                     />
                   )}
                 </th>
                 <td className="px-3 py-3 text-right tabular-nums">{num(u?.visitas7 ?? 0)}</td>
-                <td className="px-3 py-3 text-right text-[#5A4F63] tabular-nums">
+                <td className="px-3 py-3 text-right text-[#55545C] tabular-nums">
                   {num(u?.visitas7Previas ?? 0)}
                 </td>
                 <td className="px-3 py-3 text-right tabular-nums">{num(u?.visitas30 ?? 0)}</td>

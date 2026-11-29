@@ -37,7 +37,7 @@ function Resultado({ estado }: { estado: EstadoFicha }) {
             onClick={() => {
               void navigator.clipboard?.writeText(estado.enlace!).then(() => setCopiado(true));
             }}
-            className="min-h-[40px] justify-self-start rounded-full bg-[#C6FF3D] px-4 text-[14px] font-semibold text-[#120A2A]"
+            className="min-h-[40px] justify-self-start rounded-full bg-[#DEEF5D] px-4 text-[14px] font-semibold text-[#26252B]"
           >
             {copiado ? 'Copiado' : 'Copiar enlace'}
           </button>
@@ -167,7 +167,7 @@ export function AnularPago({
   if (estado.listo) return <Resultado estado={estado} />;
   return (
     <details>
-      <summary className="min-h-[36px] cursor-pointer py-1 text-[13px] text-[#5A4F63] underline underline-offset-4">
+      <summary className="min-h-[36px] cursor-pointer py-1 text-[13px] text-[#55545C] underline underline-offset-4">
         Anular este pago
       </summary>
       <form action={accion} className="mt-2 flex flex-wrap items-center gap-3">

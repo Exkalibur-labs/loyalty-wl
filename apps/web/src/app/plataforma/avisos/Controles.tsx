@@ -44,7 +44,7 @@ export function BorrarPlantilla({ id, nombre }: { id: string; nombre: string }) 
         type="submit"
         aria-label={`Borrar la plantilla ${nombre}`}
         disabled={enviando || Boolean(estado.recargar)}
-        className="min-h-[36px] text-[13px] text-[#5A4F63] underline underline-offset-4 hover:text-ink"
+        className="min-h-[36px] text-[13px] text-[#55545C] underline underline-offset-4 hover:text-ink"
       >
         Borrar
       </button>

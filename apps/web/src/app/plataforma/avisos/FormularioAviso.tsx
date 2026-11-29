@@ -110,7 +110,7 @@ export function FormularioAviso({
             ))}
           </optgroup>
         </select>
-        <span className="text-[13px] font-normal text-[#5A4F63]">
+        <span className="text-[13px] font-normal text-[#55545C]">
           {cuando === 'programar'
             ? 'A quién le llega se calcula en el momento de salir. Los grupos no incluyen clubes suspendidos.'
             : sinNadie || !elegida
@@ -144,7 +144,7 @@ export function FormularioAviso({
           placeholder="Escribe como le hablarías a un dueño. Deja una línea en blanco entre párrafos."
           className={`${CAMPO} py-3 leading-relaxed`}
         />
-        <span className="flex flex-wrap justify-between gap-2 text-[13px] font-normal text-[#5A4F63]">
+        <span className="flex flex-wrap justify-between gap-2 text-[13px] font-normal text-[#55545C]">
           <span>
             El correo empieza con «Hola, su nombre:» y termina con el WhatsApp de ayuda y un botón a
             su panel. También queda en «Avisos» dentro del panel de cada club.
@@ -181,7 +181,7 @@ export function FormularioAviso({
           ))}
         </div>
         {cuando === 'programar' && (
-          <label className="grid gap-1.5 text-[14px] text-[#5A4F63]">
+          <label className="grid gap-1.5 text-[14px] text-[#55545C]">
             Día y hora (centro de México)
             <input
               type="datetime-local"
@@ -217,7 +217,7 @@ export function FormularioAviso({
           type="checkbox"
           name="confirmo"
           value="si"
-          className="mt-1 size-5 accent-[#120A2A]"
+          className="mt-1 size-5 accent-[#6C63F0]"
         />
         <span>
           {cuando === 'programar' ? (
@@ -256,14 +256,14 @@ export function FormularioAviso({
           Enviarme una prueba
         </button>
       </div>
-      <p className="text-[13px] text-[#5A4F63]">La prueba llega a {miCorreo}.</p>
+      <p className="text-[13px] text-[#55545C]">La prueba llega a {miCorreo}.</p>
 
       <details className="rounded-[14px] border-[1.5px] border-[#E8D8C6] p-4">
         <summary className="min-h-[40px] cursor-pointer py-2 text-[15px] font-semibold text-ink">
           Guardar como plantilla
         </summary>
         <div className="mt-2 flex flex-wrap items-end gap-3">
-          <label className="grid flex-1 gap-1.5 text-[14px] text-[#5A4F63]">
+          <label className="grid flex-1 gap-1.5 text-[14px] text-[#55545C]">
             Nombre de la plantilla
             <input
               name="nombrePlantilla"
@@ -282,7 +282,7 @@ export function FormularioAviso({
             Guardar plantilla
           </button>
         </div>
-        <p className="mt-2 text-[13px] text-[#5A4F63]">
+        <p className="mt-2 text-[13px] text-[#55545C]">
           Guarda el asunto y el mensaje de arriba. Con el mismo nombre, la reemplaza.
         </p>
       </details>

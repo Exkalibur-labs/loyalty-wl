@@ -113,7 +113,7 @@ export default async function BitacoraPage({
       descripcion="Lo que hizo cada persona del equipo: altas, pagos, borrados, avisos y accesos. Las últimas 200 entradas."
     >
       <form action="/plataforma/bitacora" className="mb-5 flex flex-wrap items-end gap-3">
-        <label className="grid gap-1 text-[13px] text-[#5A4F63]">
+        <label className="grid gap-1 text-[13px] text-[#55545C]">
           Quién
           <select name="actor" defaultValue={filtro.actor ?? ''} className={SELECT}>
             <option value="">Todo el equipo</option>
@@ -124,7 +124,7 @@ export default async function BitacoraPage({
             ))}
           </select>
         </label>
-        <label className="grid gap-1 text-[13px] text-[#5A4F63]">
+        <label className="grid gap-1 text-[13px] text-[#55545C]">
           Qué
           <select name="tipo" defaultValue={tipo} className={SELECT}>
             {TIPOS.map((t) => (
@@ -134,7 +134,7 @@ export default async function BitacoraPage({
             ))}
           </select>
         </label>
-        <label className="grid gap-1 text-[13px] text-[#5A4F63]">
+        <label className="grid gap-1 text-[13px] text-[#55545C]">
           Club
           <select name="club" defaultValue={filtro.club ?? ''} className={SELECT}>
             <option value="">Todos</option>
@@ -157,7 +157,7 @@ export default async function BitacoraPage({
 
       <div className="rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white p-3 sm:p-5">
         {entradas.length === 0 ? (
-          <p className="px-2 py-6 text-[15px] text-[#5A4F63]">
+          <p className="px-2 py-6 text-[15px] text-[#55545C]">
             Nada todavía con ese filtro. La bitácora empieza con esta versión del panel.
           </p>
         ) : (
@@ -188,11 +188,11 @@ export default async function BitacoraPage({
                           ` · /${e.clubSlug} (ya no existe)`
                         ))}
                     </span>
-                    <time className="text-[13px] text-[#5A4F63] tabular-nums">
+                    <time className="text-[13px] text-[#55545C] tabular-nums">
                       {fechaHora(e.fecha)}
                     </time>
                   </div>
-                  <p className="text-[13px] break-all text-[#5A4F63]">
+                  <p className="text-[13px] break-all text-[#55545C]">
                     {e.actor}
                     {e.ip ? ` · IP ${e.ip}` : ''}
                     {detalle ? ` · ${detalle}` : ''}

@@ -33,7 +33,7 @@ export default async function AvisosDelClubPage() {
         <div className="grid justify-items-start gap-3 rounded-[22px] border-[1.5px] border-[#E8D8C6] bg-white p-6">
           <Icono nombre="campana" tam={28} className="text-ink" />
           <p className="text-[16px] text-ink">Todavía no hay avisos para tu club.</p>
-          <p className="text-[15px] text-[#5A4F63]">
+          <p className="text-[15px] text-[#55545C]">
             Aquí verás las novedades del servicio. ¿Tienes una duda?{' '}
             <a
               href={enlaceWhatsAppServicio('Hola, tengo una duda sobre mi club.')}
@@ -53,11 +53,11 @@ export default async function AvisosDelClubPage() {
             >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 {!a.leido && (
-                  <span className="rounded-full bg-[#C6FF3D] px-2.5 py-1 text-[12px] font-bold text-[#120A2A]">
+                  <span className="rounded-full bg-[#DEEF5D] px-2.5 py-1 text-[12px] font-bold text-[#26252B]">
                     Nuevo
                   </span>
                 )}
-                <time className="text-[14px] text-[#5A4F63]">{fecha(a.fecha)}</time>
+                <time className="text-[14px] text-[#55545C]">{fecha(a.fecha)}</time>
               </div>
               <h2 className="text-[20px] text-ink">{a.asunto}</h2>
               <div className="grid gap-2 text-[16px] leading-relaxed text-ink">

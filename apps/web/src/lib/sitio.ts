@@ -40,10 +40,10 @@ export function metadatosDelSitio(titulo: string, descripcion: string): Metadata
     robots: { index: true, follow: true },
     icons: {
       icon: [
-        { url: '/club-lealtad-favicon.svg', type: 'image/svg+xml' },
-        { url: '/club-lealtad-32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/club-lealtad-icono.svg', type: 'image/svg+xml' },
+        { url: '/club-lealtad-icono-32.png', sizes: '32x32', type: 'image/png' },
       ],
-      apple: { url: '/club-lealtad-180.png', sizes: '180x180' },
+      apple: { url: '/club-lealtad-icono-180.png', sizes: '180x180' },
     },
     openGraph: {
       type: 'website',
@@ -53,10 +53,10 @@ export function metadatosDelSitio(titulo: string, descripcion: string): Metadata
       description: descripcion,
       images: [
         {
-          url: '/club-lealtad-compartir.png',
+          url: '/club-lealtad-compartir-2.png',
           width: 1200,
           height: 630,
-          alt: 'club-lealtad: Sello a sello, eres VIP.',
+          alt: 'club-lealtad: Gánate la lealtad de tus clientes',
         },
       ],
     },

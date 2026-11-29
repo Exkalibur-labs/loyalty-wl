@@ -22,7 +22,7 @@ export default async function CuentaPage() {
     >
       <div className="grid gap-5">
         <Panel icono="llave" titulo="Cambiar mi contraseña">
-          <p className="mb-4 max-w-prose text-[14px] text-[#5A4F63]">
+          <p className="mb-4 max-w-prose text-[14px] text-[#55545C]">
             Al cambiarla se cierran tus sesiones en otros dispositivos; esta sigue abierta.
           </p>
           <FormularioMiContrasena />

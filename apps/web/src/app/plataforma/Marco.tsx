@@ -100,13 +100,13 @@ export async function MarcoPlataforma({
         <a
           href={s.ruta}
           aria-current={on ? 'page' : undefined}
-          className={`flex min-h-[46px] items-center gap-3 rounded-[13px] px-3.5 text-[15px] font-semibold transition-colors ${on ? 'bg-[#C6FF3D] text-[#120A2A]' : 'text-[#FFF6EA]/85 hover:bg-white/10 hover:text-[#FFF6EA]'}`}
+          className={`flex min-h-[46px] items-center gap-3 rounded-[13px] px-3.5 text-[15px] font-semibold transition-colors ${on ? 'bg-[#DEEF5D] text-[#26252B]' : 'text-white/85 hover:bg-white/10 hover:text-white'}`}
         >
           <Icono nombre={s.icono} tam={20} />
           <span className="min-w-0 flex-1 truncate">{s.texto}</span>
           {n ? (
             <span
-              className={`grid h-[22px] min-w-[22px] place-items-center rounded-full px-1.5 text-[12px] font-bold ${on ? 'bg-[#120A2A] text-[#FFF6EA]' : 'bg-[#FF5B3A] text-white'}`}
+              className={`grid h-[22px] min-w-[22px] place-items-center rounded-full px-1.5 text-[12px] font-bold ${on ? 'bg-[#6C63F0] text-white' : 'bg-[#26252B] text-white'}`}
             >
               <span className="sr-only">En pausa: </span>
               {n}
@@ -128,14 +128,14 @@ export async function MarcoPlataforma({
         Saltar al contenido
       </a>
 
-      <aside className="sticky top-0 hidden h-screen w-[288px] flex-none flex-col gap-6 overflow-y-auto bg-[#120A2A] px-4 py-5 text-[#FFF6EA] lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-[288px] flex-none flex-col gap-6 overflow-y-auto bg-[#6C63F0] px-4 py-5 text-white lg:flex">
         <a
           href="/plataforma"
           aria-label="club-lealtad, Plataforma"
-          className="flex min-h-[56px] items-center justify-between gap-2 rounded-[16px] bg-[#FFF6EA] px-4 text-[#120A2A]"
+          className="flex min-h-[56px] items-center justify-between gap-2 rounded-[16px] bg-white px-4 text-[#26252B]"
         >
           <LogotipoClub tam={18} />
-          <span className="rounded-full bg-[#C6FF3D] px-2.5 py-1 text-[12px] font-bold">
+          <span className="rounded-full bg-[#DEEF5D] px-2.5 py-1 text-[12px] font-bold">
             Plataforma
           </span>
         </a>
@@ -143,7 +143,7 @@ export async function MarcoPlataforma({
         <nav aria-label="Secciones de la plataforma" className="flex flex-1 flex-col gap-5">
           <ul className="flex flex-col gap-1">{principales.map(enlaceMenu)}</ul>
           <div className="flex flex-col gap-1.5">
-            <span className="px-3.5 text-[12px] font-bold tracking-[.08em] text-[#FFF6EA]/60 uppercase">
+            <span className="px-3.5 text-[12px] font-bold tracking-[.08em] text-white/60 uppercase">
               Administración
             </span>
             <ul className="flex flex-col gap-1">{administracion.map(enlaceMenu)}</ul>
@@ -164,14 +164,14 @@ export async function MarcoPlataforma({
               </span>
               <span className="flex min-w-0 flex-col">
                 <b className="truncate text-[14px] font-semibold">{sesion.nombre}</b>
-                <span className="truncate text-[12px] text-[#FFF6EA]/65">Mi cuenta</span>
+                <span className="truncate text-[12px] text-white/65">Mi cuenta</span>
               </span>
             </a>
             {/* Cerrar sesión cambia el estado del servidor: va en un formulario. */}
             <form action={salir}>
               <button
                 type="submit"
-                className="flex min-h-[44px] w-full items-center gap-3 rounded-[13px] px-3.5 text-[15px] font-semibold text-[#FFF6EA]/85 hover:bg-white/10 hover:text-[#FFF6EA]"
+                className="flex min-h-[44px] w-full items-center gap-3 rounded-[13px] px-3.5 text-[15px] font-semibold text-white/85 hover:bg-white/10 hover:text-white"
               >
                 <Icono nombre="salir" tam={20} />
                 Salir
@@ -189,7 +189,7 @@ export async function MarcoPlataforma({
             className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 text-ink lg:hidden"
           >
             <LogotipoClub tam={17} />
-            <span className="rounded-full bg-[#C6FF3D] px-2 py-0.5 text-[11px] font-bold text-[#120A2A]">
+            <span className="rounded-full bg-[#DEEF5D] px-2 py-0.5 text-[11px] font-bold text-[#26252B]">
               Plataforma
             </span>
           </a>
@@ -218,10 +218,10 @@ export async function MarcoPlataforma({
           )}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0">
-              {antetitulo && <p className="mb-1 text-[15px] text-[#5A4F63]">{antetitulo}</p>}
+              {antetitulo && <p className="mb-1 text-[15px] text-[#55545C]">{antetitulo}</p>}
               <h1 className="text-[clamp(1.75rem,5vw,2.5rem)] text-ink">{titulo}</h1>
               {descripcion && (
-                <p className="mt-1.5 max-w-prose text-[15px] text-[#5A4F63]">{descripcion}</p>
+                <p className="mt-1.5 max-w-prose text-[15px] text-[#55545C]">{descripcion}</p>
               )}
             </div>
             {acciones}
@@ -255,16 +255,16 @@ export async function MarcoPlataforma({
               key={s.id}
               href={s.ruta}
               aria-current={on ? 'page' : undefined}
-              className={`relative flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 text-[12px] ${on ? 'font-bold text-ink' : 'text-[#5A4F63]'}`}
+              className={`relative flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 text-[12px] ${on ? 'font-bold text-ink' : 'text-[#55545C]'}`}
             >
               <span
-                className={`grid h-[30px] w-[52px] place-items-center rounded-full transition-colors ${on ? 'bg-[#C6FF3D] text-ink' : ''}`}
+                className={`grid h-[30px] w-[52px] place-items-center rounded-full transition-colors ${on ? 'bg-[#DEEF5D] text-ink' : ''}`}
               >
                 <Icono nombre={s.icono} tam={21} />
               </span>
               {s.enBarra}
               {n ? (
-                <span className="absolute top-1 right-[calc(50%-26px)] grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#FF5B3A] px-1 text-[11px] font-bold text-white">
+                <span className="absolute top-1 right-[calc(50%-26px)] grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#26252B] px-1 text-[11px] font-bold text-white">
                   {n}
                 </span>
               ) : null}

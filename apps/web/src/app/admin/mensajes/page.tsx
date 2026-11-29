@@ -21,7 +21,7 @@ export const dynamic = 'force-dynamic';
 
 const TARJETA =
   'rounded-[22px] border-[1.5px] border-[#E8D8C6] bg-white p-5 shadow-[0_18px_40px_-30px_rgba(6,35,28,.5)]';
-const SUAVE = 'text-[#5A4F63]';
+const SUAVE = 'text-[#55545C]';
 
 const cuando = (d: Date) =>
   d.toLocaleString('es-MX', {

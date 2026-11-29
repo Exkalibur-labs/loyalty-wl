@@ -61,7 +61,7 @@ export function PedirPrivada({ whatsapp }: { whatsapp: string }) {
           Prefiero escribir por WhatsApp
         </a>
       </div>
-      <p className="text-[13px] text-[#5A4F63]">
+      <p className="text-[13px] text-[#55545C]">
         No cambia nada de tu club ni se cobra nada: solo nos avisa que quieres la demo.
       </p>
     </form>

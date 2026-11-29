@@ -106,7 +106,7 @@ export default async function PlataformaPage({
               name="q"
               defaultValue={q ?? ''}
               placeholder="Nombre, dirección o correo del dueño"
-              className="min-h-[48px] min-w-0 flex-1 border-0 bg-transparent text-[16px] outline-none placeholder:text-[#5A4F63]"
+              className="min-h-[48px] min-w-0 flex-1 border-0 bg-transparent text-[16px] outline-none placeholder:text-[#55545C]"
             />
           </label>
           <button
@@ -129,7 +129,7 @@ export default async function PlataformaPage({
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] px-4 text-[14px] font-semibold ${on ? 'border-ink bg-ink text-cream' : 'border-[#E8D8C6] bg-white text-ink hover:border-ink'}`}
               >
                 {f.texto}
-                <span className={on ? 'text-cream/75' : 'text-[#5A4F63]'}>{n}</span>
+                <span className={on ? 'text-cream/75' : 'text-[#55545C]'}>{n}</span>
               </a>
             );
           })}
@@ -137,7 +137,7 @@ export default async function PlataformaPage({
 
         <div className="mt-5 rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white p-3 sm:p-4">
           {visibles.length === 0 ? (
-            <p className="px-2 py-6 text-[15px] text-[#5A4F63]">
+            <p className="px-2 py-6 text-[15px] text-[#55545C]">
               {negocios.length === 0 ? (
                 <>
                   Todavía no hay clubes.{' '}
@@ -272,7 +272,7 @@ export default async function PlataformaPage({
                       <span className="font-semibold text-ink underline decoration-[#E8D8C6] underline-offset-4">
                         {p.nombre}
                       </span>
-                      <span className="text-[#5A4F63]">
+                      <span className="text-[#55545C]">
                         {p.fecha.toLocaleDateString('es-MX', {
                           timeZone: 'America/Mexico_City',
                           day: 'numeric',
@@ -281,12 +281,12 @@ export default async function PlataformaPage({
                         {p.quien ? ` · ${p.quien}` : ''}
                       </span>
                     </span>
-                    {p.nota && <span className="text-[14px] text-[#5A4F63]">«{p.nota}»</span>}
+                    {p.nota && <span className="text-[14px] text-[#55545C]">«{p.nota}»</span>}
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[13px] text-[#5A4F63]">
+            <p className="mt-3 text-[13px] text-[#55545C]">
               Desaparece de aquí cuando el club pasa a Privada en su ficha.
             </p>
           </Panel>
@@ -297,7 +297,7 @@ export default async function PlataformaPage({
           contador={enPrueba.length > 0 ? String(enPrueba.length) : undefined}
         >
           {enPrueba.length === 0 ? (
-            <p className="text-[15px] text-[#5A4F63]">Hoy no hay clubes en prueba.</p>
+            <p className="text-[15px] text-[#55545C]">Hoy no hay clubes en prueba.</p>
           ) : (
             <ul className="grid text-[15px]">
               {enPrueba.slice(0, 6).map(({ fila, dias }) => (
@@ -309,7 +309,7 @@ export default async function PlataformaPage({
                     <span className="font-semibold text-ink underline decoration-[#E8D8C6] underline-offset-4">
                       {fila.negocio.nombre}
                     </span>
-                    <span className={dias <= 3 ? 'font-semibold text-[#8C231B]' : 'text-[#5A4F63]'}>
+                    <span className={dias <= 3 ? 'font-semibold text-[#8C231B]' : 'text-[#55545C]'}>
                       Termina en {plural(dias, 'día', 'días')} ·{' '}
                       {plural(fila.tarjetas, 'tarjeta', 'tarjetas')}
                     </span>
@@ -326,7 +326,7 @@ export default async function PlataformaPage({
           titulo="Clubes en pausa"
           contador={pausados.length > 0 ? String(pausados.length) : undefined}
         >
-          <p className="max-w-prose text-[14px] text-[#5A4F63]">
+          <p className="max-w-prose text-[14px] text-[#55545C]">
             {automatico
               ? 'Cada día a las 4:10 a. m. se borran solos los clubes con 30 días en pausa.'
               : 'Nada se borra solo. Borra a mano desde la ficha de cada club.'}{' '}
@@ -383,7 +383,7 @@ export default async function PlataformaPage({
           }
         >
           {recientes.length === 0 ? (
-            <p className="text-[15px] text-[#5A4F63]">
+            <p className="text-[15px] text-[#55545C]">
               Todavía no hay clubes.{' '}
               <a href="/plataforma/nuevo" className="text-ink underline underline-offset-4">
                 Crea el primero.

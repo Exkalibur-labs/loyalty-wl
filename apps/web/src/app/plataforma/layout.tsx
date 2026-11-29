@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import '@fontsource-variable/fredoka';
+import '@fontsource-variable/dm-sans';
 
 import { CargandoAlNavegar } from '@/components/CargandoAlNavegar';
 import { ESTILO_PANEL } from '@/lib/admin/panel';

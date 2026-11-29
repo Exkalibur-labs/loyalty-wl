@@ -85,16 +85,16 @@ export default async function PlanPage() {
       <div className="flex max-w-2xl flex-col gap-4">
         <section className={`${TARJETA} wl-entra ${estado === 'PAUSADO' ? 'border-ink' : ''}`}>
           <h2 className="text-[24px]">{titulo}</h2>
-          <p className="mt-1.5 text-[15px] text-[#5A4F63]">{texto}</p>
+          <p className="mt-1.5 text-[15px] text-[#55545C]">{texto}</p>
         </section>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <section className={TARJETA}>
-            <span className="text-[14px] font-semibold text-[#5A4F63]">Mensual</span>
+            <span className="text-[14px] font-semibold text-[#55545C]">Mensual</span>
             <p className="mt-1 font-display text-[34px] leading-none font-extrabold">
               {lite.mes !== null ? pesos(lite.mes) : 'Pregúntanos'}
             </p>
-            <p className="mt-1 text-[14px] text-[#5A4F63]">al mes, IVA incluido</p>
+            <p className="mt-1 text-[14px] text-[#55545C]">al mes, IVA incluido</p>
             <a
               href={mensaje('mensual')}
               className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-[16px] border-[1.5px] border-ink px-4 font-semibold text-ink"
@@ -103,13 +103,13 @@ export default async function PlanPage() {
             </a>
           </section>
           <section className={`${TARJETA} border-ink`}>
-            <span className="text-[14px] font-semibold text-[#5A4F63]">
+            <span className="text-[14px] font-semibold text-[#55545C]">
               Anual{ahorro ? ` · ahorras ${pesos(ahorro)}` : ''}
             </span>
             <p className="mt-1 font-display text-[34px] leading-none font-extrabold">
               {lite.anio !== null ? pesos(lite.anio) : 'Pregúntanos'}
             </p>
-            <p className="mt-1 text-[14px] text-[#5A4F63]">al año, IVA incluido</p>
+            <p className="mt-1 text-[14px] text-[#55545C]">al año, IVA incluido</p>
             <a
               href={mensaje('anual')}
               className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-[16px] bg-ink px-4 font-semibold text-cream"
@@ -120,9 +120,9 @@ export default async function PlanPage() {
         </div>
 
         <section className={`${TARJETA} grid gap-2`}>
-          <span className="text-[14px] font-semibold text-[#5A4F63]">Servicio adicional</span>
+          <span className="text-[14px] font-semibold text-[#55545C]">Servicio adicional</span>
           <h2 className="text-[22px]">Juega y gana</h2>
-          <p className="text-[15px] text-[#5A4F63]">
+          <p className="text-[15px] text-[#55545C]">
             {textoJuegos}{' '}
             {arcade.mes !== null
               ? `${origenJuegos === 'PRUEBA' ? 'Para seguir después: ' : ''}${pesos(arcade.mes)} al mes${arcade.anio !== null ? ` o ${pesos(arcade.anio)} al año` : ''}.`
@@ -150,9 +150,9 @@ export default async function PlanPage() {
 
         {negocio.ajustes.plan !== 'PRIVADA' && (
           <section id="privada" className={`${TARJETA} grid scroll-mt-24 gap-3`}>
-            <span className="text-[14px] font-semibold text-[#5A4F63]">Cuando tu marca crezca</span>
+            <span className="text-[14px] font-semibold text-[#55545C]">Cuando tu marca crezca</span>
             <h2 className="text-[22px]">Privada</h2>
-            <p className="text-[15px] text-[#5A4F63]">
+            <p className="text-[15px] text-[#55545C]">
               {PRIVADA.frase} {PRIVADA.precio}: {PRIVADA.nota.charAt(0).toLowerCase()}
               {PRIVADA.nota.slice(1)}
             </p>
@@ -166,7 +166,7 @@ export default async function PlanPage() {
                 </li>
               ))}
             </ul>
-            <p className="text-[15px] text-[#5A4F63]">{PRIVADA.migracion}</p>
+            <p className="text-[15px] text-[#55545C]">{PRIVADA.migracion}</p>
             {solicitud ? (
               <SolicitudRecibida
                 fechaIso={solicitud.fecha.toISOString()}
@@ -178,7 +178,7 @@ export default async function PlanPage() {
           </section>
         )}
 
-        <p className="text-[14px] text-[#5A4F63]">
+        <p className="text-[14px] text-[#55545C]">
           Te escribimos por WhatsApp con el enlace de pago y activamos tu club en cuanto se
           acredita. Si necesitas factura, pídela en el mismo chat.
         </p>
