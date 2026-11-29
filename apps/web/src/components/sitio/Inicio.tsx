@@ -180,7 +180,7 @@ function Tarjeta({
         flex: chica ? '1 1 170px' : '1 1 230px',
         minHeight: chica ? 150 : 230,
         background: fondo,
-        marginTop: margen,
+        ['--mt' as string]: `${margen}px`,
       }}
     >
       {chica ? (
@@ -227,9 +227,9 @@ export async function Inicio() {
     qrSvg(URL_QR, INK),
   ]);
   return (
-    <Marco>
+    <Marco compacto>
       <section>
-        <div className="wrap row" style={{ gap: 44, paddingTop: 28, paddingBottom: 72 }}>
+        <div className="wrap row hero">
           <div
             className="col"
             style={{ flex: '1 1 460px', minWidth: 0, gap: 22, alignItems: 'flex-start' }}
@@ -257,11 +257,11 @@ export async function Inicio() {
             </div>
             <div className="wal">
               <span>
-                <Image src="/sitio/apple-wallet.png" alt="" width={44} height={44} />
+                <Image src="/wallet-apple.png" alt="" width={44} height={44} unoptimized />
                 Apple Wallet
               </span>
               <span>
-                <Image src="/sitio/google-wallet.png" alt="" width={44} height={44} />
+                <Image src="/wallet-google.png" alt="" width={44} height={44} unoptimized />
                 Google Wallet
               </span>
             </div>
@@ -269,11 +269,11 @@ export async function Inicio() {
           <div className="esc">
             <div className="esc-m" aria-hidden="true">
               <span>
-                <Image src="/sitio/apple-wallet.png" alt="" width={26} height={26} />
+                <Image src="/wallet-apple.png" alt="" width={26} height={26} unoptimized />
                 iPhone
               </span>
               <span>
-                <Image src="/sitio/google-wallet.png" alt="" width={26} height={26} />
+                <Image src="/wallet-google.png" alt="" width={26} height={26} unoptimized />
                 Android
               </span>
             </div>
@@ -328,7 +328,7 @@ export async function Inicio() {
         </div>
       </section>
 
-      <section className="sec" style={{ paddingTop: 88, paddingBottom: 88 }}>
+      <section className="sec s88">
         <div className="wrap col" style={{ gap: 24 }}>
           <div className="row" style={{ justifyContent: 'space-between', gap: 20 }}>
             <h2 className="d h2">Todo lo que trae tu club</h2>
@@ -376,7 +376,7 @@ export async function Inicio() {
         </div>
       </section>
 
-      <section id="juegos" className="sec dk" style={{ paddingTop: 88, paddingBottom: 88 }}>
+      <section id="juegos" className="sec dk s88">
         <div className="wrap col" style={{ gap: 32 }}>
           <div className="row" style={{ gap: '28px 48px', alignItems: 'flex-end' }}>
             <div
@@ -428,11 +428,11 @@ export async function Inicio() {
         </div>
       </section>
 
-      <section id="novedades" className="sec" style={{ paddingTop: 88, paddingBottom: 88 }}>
+      <section id="novedades" className="sec s88">
         <div className="wrap row" style={{ gap: 36 }}>
           <div
             className="col"
-            style={{ flex: '1 1 360px', minWidth: 0, gap: 16, alignItems: 'flex-start' }}
+            style={{ flex: '1 1 420px', minWidth: 0, gap: 16, alignItems: 'flex-start' }}
           >
             <span className="disco lima" aria-hidden="true">
               <IconoSitio nombre="megafono" tam={42} />
@@ -466,7 +466,7 @@ export async function Inicio() {
         </div>
       </section>
 
-      <section id="negocios" style={{ paddingBottom: 88 }}>
+      <section id="negocios" className="b88">
         <div className="wrap row" style={{ justifyContent: 'space-between', gap: 20 }}>
           <h2 className="d h2">Un club para cada negocio</h2>
           <div className="row" style={{ gap: 10 }}>
@@ -483,7 +483,7 @@ export async function Inicio() {
         </div>
       </section>
 
-      <section id="planes" style={{ paddingBottom: 88 }}>
+      <section id="planes" className="b88">
         <div className="wrap col" style={{ gap: 28 }}>
           <h2 className="d h2">Dos planes</h2>
           <div className="row" style={{ gap: 20, alignItems: 'stretch' }}>
@@ -516,7 +516,7 @@ export async function Inicio() {
         </div>
       </section>
 
-      <section style={{ paddingBottom: 88 }}>
+      <section className="b88">
         <div className="wrap col" style={{ maxWidth: 860, gap: 20 }}>
           <h2 className="d h2">Preguntas frecuentes</h2>
           <div style={{ borderBottom: '1.5px solid var(--ink)' }}>
