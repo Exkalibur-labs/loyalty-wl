@@ -29,9 +29,9 @@ export default async function MasPage() {
                 </span>
                 <span className="grid min-w-0 flex-1 gap-0.5">
                   <b className="text-[16px] font-semibold text-ink">{s.texto}</b>
-                  <span className="text-[14px] text-[#5A4F63]">{s.descripcion}</span>
+                  <span className="text-[14px] text-[#55545C]">{s.descripcion}</span>
                 </span>
-                <Icono nombre="chevron" tam={18} className="flex-none text-[#5A4F63]" />
+                <Icono nombre="chevron" tam={18} className="flex-none text-[#55545C]" />
               </a>
             </li>
           ))}
@@ -42,7 +42,7 @@ export default async function MasPage() {
               </span>
               <span className="grid min-w-0 flex-1 gap-0.5">
                 <b className="text-[16px] font-semibold text-ink">Descargar clubes y dueños</b>
-                <span className="text-[14px] text-[#5A4F63]">
+                <span className="text-[14px] text-[#55545C]">
                   Para Excel: estado, uso y contacto
                 </span>
               </span>

@@ -52,7 +52,7 @@ export default async function MasPage() {
             <section key={g} aria-labelledby={`mas-${g}`} className={TARJETA}>
               <h2
                 id={`mas-${g}`}
-                className="px-4 pt-3 pb-2 font-sans text-[13px] font-bold tracking-[.04em] text-[#5A4F63] uppercase"
+                className="px-4 pt-3 pb-2 font-sans text-[13px] font-bold tracking-[.04em] text-[#55545C] uppercase"
               >
                 {TITULOS_GRUPO[g]}
               </h2>
@@ -65,10 +65,10 @@ export default async function MasPage() {
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col">
                         <b className="text-[15px]">{s.texto}</b>
-                        <span className="text-[13px] text-[#5A4F63]">{s.descripcion}</span>
+                        <span className="text-[13px] text-[#55545C]">{s.descripcion}</span>
                       </span>
                       {insignia(s.id) > 0 ? (
-                        <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#6C3BFF] px-1.5 text-[13px] font-bold text-white">
+                        <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#6C63F0] px-1.5 text-[13px] font-bold text-white">
                           {insignia(s.id)}
                         </span>
                       ) : null}
@@ -85,7 +85,7 @@ export default async function MasPage() {
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
                           <b className="text-[15px]">Salir</b>
-                          <span className="text-[13px] text-[#5A4F63]">
+                          <span className="text-[13px] text-[#55545C]">
                             Cerrar sesión en este dispositivo
                           </span>
                         </span>
@@ -97,7 +97,7 @@ export default async function MasPage() {
             </section>
           );
         })}
-        <p className="flex items-center justify-center gap-2 pt-2 text-[12px] text-[#5A4F63]">
+        <p className="flex items-center justify-center gap-2 pt-2 text-[12px] text-[#55545C]">
           Funciona con <LogotipoClub tam={13} />
         </p>
       </div>

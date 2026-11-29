@@ -1,4 +1,4 @@
-import '@fontsource-variable/fredoka';
+import '@fontsource-variable/dm-sans';
 import './cargando.css';
 
 import { COLORES_CLUB } from './ClubLealtad';
@@ -24,12 +24,12 @@ export function Cargando({
   fijo?: boolean;
 }) {
   const club = variante === 'club';
-  const { noche, lima, coral } = COLORES_CLUB;
-  const atras = club ? coral : 'var(--wl-acento)';
-  const tarjeta = club ? noche : 'var(--wl-fondo)';
+  const { tinta, lima, violeta, lila } = COLORES_CLUB;
+  const atras = club ? violeta : 'var(--wl-acento)';
+  const tarjeta = club ? tinta : 'var(--wl-fondo)';
   const filo = club ? lima : 'var(--wl-acento)';
   const sello = club ? lima : 'var(--wl-acento)';
-  const premio = club ? coral : 'var(--wl-sobre)';
+  const premio = club ? lila : 'var(--wl-sobre)';
   const clases = ['wl-cargando', variante, alto === 'area' ? 'area' : '', fijo ? 'fijo' : '']
     .filter(Boolean)
     .join(' ');

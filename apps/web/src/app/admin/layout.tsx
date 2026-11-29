@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
-import '@fontsource-variable/fredoka';
+import '@fontsource-variable/dm-sans';
 
 import { CargandoAlNavegar } from '@/components/CargandoAlNavegar';
 import { ESTILO_PANEL } from '@/lib/admin/panel';
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: '#FFF6EA' };
+export const viewport: Viewport = { themeColor: '#FBFBFA' };
 
 /**
  * Contenedor del panel.

@@ -13,20 +13,20 @@ type Rol = UserRole;
  * negocio aparece solo donde muestra lo que ven sus clientes (la tarjeta).
  * Estas variables reemplazan las de la marca dentro del panel.
  *
- * Marca «Tarjeta negra» (ver `marca/LEEME.md`): noche, crema y lima; el
- * realce coral es el acento sobre fondo claro, donde la lima no se ve.
- * Títulos en Fredoka, como el sitio.
+ * Marca «Tarjeta negra» con la paleta de nov 2026 (ver `marca/LEEME.md`):
+ * violeta, lima y lila sobre fondo claro; el realce violeta es el acento
+ * sobre fondo claro, donde la lima no se ve. Títulos en DM Sans, como el sitio.
  */
 export const ESTILO_PANEL = {
-  '--wl-fondo': '#120A2A',
-  '--wl-sobre': '#FFF6EA',
-  '--wl-acento': '#C6FF3D',
-  '--wl-realce': '#FF5B3A',
-  '--wl-papel': '#FFF6EA',
-  '--wl-tinta': '#120A2A',
-  '--wl-fuente-titulos': "'Fredoka Variable', ui-sans-serif, system-ui, sans-serif",
-  '--wl-peso-titulos': '600',
-  '--wl-apretado': '-0.01em',
+  '--wl-fondo': '#6C63F0',
+  '--wl-sobre': '#FFFFFF',
+  '--wl-acento': '#DEEF5D',
+  '--wl-realce': '#6C63F0',
+  '--wl-papel': '#FBFBFA',
+  '--wl-tinta': '#26252B',
+  '--wl-fuente-titulos': "'DM Sans Variable', ui-sans-serif, system-ui, sans-serif",
+  '--wl-peso-titulos': '700',
+  '--wl-apretado': '-0.02em',
 } as CSSProperties;
 
 export interface ComandoPanel {

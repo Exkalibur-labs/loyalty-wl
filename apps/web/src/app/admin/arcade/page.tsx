@@ -56,7 +56,7 @@ export default async function ArcadePage() {
         <div className="flex max-w-2xl flex-col gap-4">
           <section className={`${TARJETA} wl-entra grid gap-3`}>
             <h2 className="text-[24px]">Un arcade con tus productos dentro de su tarjeta</h2>
-            <ul className="grid list-disc gap-1.5 pl-5 text-[15px] text-[#5A4F63]">
+            <ul className="grid list-disc gap-1.5 pl-5 text-[15px] text-[#55545C]">
               <li>
                 Seis juegos sencillos para el celular (atrapa, memorama, sopa de letras y más), con
                 tus colores, tu inicial y tus productos.
@@ -96,18 +96,18 @@ export default async function ArcadePage() {
         <section className={`${TARJETA} grid max-w-3xl gap-3`}>
           {vigente && origen === 'PRUEBA' ? (
             <div className="grid gap-2">
-              <p className="text-[15px] text-[#5A4F63]">
+              <p className="text-[15px] text-[#55545C]">
                 <b className="text-ink">Incluido en tu prueba</b>
                 {hasta ? ` hasta el ${fecha(hasta)}` : ''}. Tus clientes lo ven en su tarjeta, en
                 «Juega y gana». Al terminar la prueba dejan de verlo si no lo activas.
               </p>
               {!configurado && (
-                <p className="rounded-[14px] bg-[#ECFFBF] px-4 py-3 text-[15px] text-ink">
+                <p className="rounded-[14px] bg-[#F2F8C6] px-4 py-3 text-[15px] text-ink">
                   Tus clientes ya pueden jugar. Revisa los retos y sus promociones abajo y toca{' '}
                   <b>Guardar</b>: desde ese momento empiezan a ganarlas.
                 </p>
               )}
-              <p className="text-[14px] text-[#5A4F63]">Para seguir después: {precioTexto}</p>
+              <p className="text-[14px] text-[#55545C]">Para seguir después: {precioTexto}</p>
               <a
                 href={pedir('Hola, quiero activar «Juega y gana» en mi club')}
                 className="inline-flex min-h-[48px] items-center justify-center justify-self-start rounded-[16px] bg-ink px-6 font-semibold text-cream"
@@ -116,19 +116,19 @@ export default async function ArcadePage() {
               </a>
             </div>
           ) : vigente ? (
-            <p className="text-[15px] text-[#5A4F63]">
+            <p className="text-[15px] text-[#55545C]">
               <b className="text-ink">Activo</b>
               {hasta ? ` · pagado hasta el ${fecha(hasta)}` : ''}. Tus clientes lo ven en su
               tarjeta, en «Juega y gana».
             </p>
           ) : (
             <div className="grid gap-2">
-              <p className="text-[15px] text-[#5A4F63]">
+              <p className="text-[15px] text-[#55545C]">
                 <b className="text-ink">{pagado ? 'Vencido' : 'Tu prueba terminó'}</b>
                 {hasta ? ` el ${fecha(hasta)}` : ''}. Tus clientes ya no ven los juegos; las
                 promociones que ganaron se pueden cobrar hasta que venzan.
               </p>
-              <p className="text-[14px] text-[#5A4F63]">{precioTexto}</p>
+              <p className="text-[14px] text-[#55545C]">{precioTexto}</p>
               <a
                 href={pedir(
                   pagado
@@ -151,14 +151,14 @@ export default async function ArcadePage() {
               ] as const
             ).map(([t, v]) => (
               <div key={t} className="grid gap-0.5">
-                <dt className="text-[13px] text-[#5A4F63]">{t}</dt>
+                <dt className="text-[13px] text-[#55545C]">{t}</dt>
                 <dd className="font-display text-[28px] leading-none font-extrabold tabular-nums">
                   {v.toLocaleString('es-MX')}
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="text-[13px] text-[#5A4F63]">Esta semana, desde el lunes.</p>
+          <p className="text-[13px] text-[#55545C]">Esta semana, desde el lunes.</p>
         </section>
 
         <FormularioArcade permisos={permisos} config={propuesta} tema={tema} />

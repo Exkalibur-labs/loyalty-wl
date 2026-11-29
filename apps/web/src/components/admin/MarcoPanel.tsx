@@ -150,7 +150,7 @@ export async function MarcoPanel({
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
               <h1 className="text-[clamp(1.6rem,4vw,2rem)] text-ink">{titulo}</h1>
-              {descripcion && <p className="mt-1 text-[15px] text-[#5A4F63]">{descripcion}</p>}
+              {descripcion && <p className="mt-1 text-[15px] text-[#55545C]">{descripcion}</p>}
             </div>
             {acciones}
           </div>
@@ -187,7 +187,7 @@ export async function MarcoPanel({
           <Icono nombre={s.icono} tam={20} />
           <span className="min-w-0 flex-1 truncate">{s.texto}</span>
           {n ? (
-            <span className="grid h-[22px] min-w-[22px] place-items-center rounded-full bg-[#6C3BFF] px-1.5 text-[12px] font-bold text-white">
+            <span className="grid h-[22px] min-w-[22px] place-items-center rounded-full bg-[#6C63F0] px-1.5 text-[12px] font-bold text-white">
               {n}
             </span>
           ) : null}
@@ -215,7 +215,7 @@ export async function MarcoPanel({
           />
           <div className="flex min-w-0 flex-col">
             <b className="truncate font-display text-[17px]">{negocio.nombre}</b>
-            <span className="text-[13px] text-[#5A4F63]">Panel de tu club</span>
+            <span className="text-[13px] text-[#55545C]">Panel de tu club</span>
           </div>
         </div>
         <nav aria-label="Secciones del panel" className="flex flex-1 flex-col gap-4">
@@ -225,7 +225,7 @@ export async function MarcoPanel({
             return (
               <div key={g} className="flex flex-col gap-1">
                 {g !== 'principal' && (
-                  <span className="px-3 text-[12px] font-bold tracking-[.04em] text-[#5A4F63] uppercase">
+                  <span className="px-3 text-[12px] font-bold tracking-[.04em] text-[#55545C] uppercase">
                     {TITULOS_GRUPO[g]}
                   </span>
                 )}
@@ -250,7 +250,7 @@ export async function MarcoPanel({
             </li>
           </ul>
         </nav>
-        <p className="flex items-center gap-2 px-3 text-[12px] text-[#5A4F63]">
+        <p className="flex items-center gap-2 px-3 text-[12px] text-[#55545C]">
           Funciona con <LogotipoClub tam={13} />
         </p>
       </aside>
@@ -290,7 +290,7 @@ export async function MarcoPanel({
             <div className={tituloOculto ? 'sr-only lg:not-sr-only' : 'min-w-0'}>
               <h1 className="text-[clamp(1.75rem,5vw,2.5rem)] text-ink">{titulo}</h1>
               {descripcion && (
-                <p className="mt-1.5 max-w-prose text-[15px] text-[#5A4F63]">{descripcion}</p>
+                <p className="mt-1.5 max-w-prose text-[15px] text-[#55545C]">{descripcion}</p>
               )}
             </div>
             {acciones}
@@ -313,16 +313,16 @@ export async function MarcoPanel({
               key={t.id}
               href={`${base}${t.ruta}`}
               aria-current={on ? 'page' : undefined}
-              className={`relative flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 text-[12px] ${on ? 'font-bold text-ink' : 'text-[#5A4F63]'}`}
+              className={`relative flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 text-[12px] ${on ? 'font-bold text-ink' : 'text-[#55545C]'}`}
             >
               <span
-                className={`grid h-[30px] w-[52px] place-items-center rounded-full transition-colors ${on ? 'bg-[#C6FF3D] text-ink' : ''}`}
+                className={`grid h-[30px] w-[52px] place-items-center rounded-full transition-colors ${on ? 'bg-[#DEEF5D] text-ink' : ''}`}
               >
                 <Icono nombre={t.icono} tam={21} />
               </span>
               {t.texto}
               {n ? (
-                <span className="absolute top-1 right-[calc(50%-24px)] grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#6C3BFF] px-1 text-[11px] font-bold text-white">
+                <span className="absolute top-1 right-[calc(50%-24px)] grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#6C63F0] px-1 text-[11px] font-bold text-white">
                   {n}
                 </span>
               ) : null}

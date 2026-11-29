@@ -31,7 +31,7 @@ export async function GET() {
     display: 'standalone',
     orientation: 'portrait',
     background_color: c.fondo,
-    theme_color: '#FFF6EA',
+    theme_color: '#FBFBFA',
     lang: 'es-MX',
     icons: [
       { src: iconos.chico, sizes: '192x192', type: 'image/png', purpose: 'any' },

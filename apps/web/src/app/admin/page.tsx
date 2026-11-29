@@ -24,7 +24,7 @@ export const dynamic = 'force-dynamic';
 
 const TARJETA =
   'rounded-[22px] border-[1.5px] border-[#E8D8C6] bg-white shadow-[0_18px_40px_-30px_rgba(6,35,28,.5)]';
-const SUAVE = 'text-[#5A4F63]';
+const SUAVE = 'text-[#55545C]';
 const DIAS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 
 const fechaDia = (d: Date) =>
@@ -199,7 +199,7 @@ export default async function AdminInicioPage() {
             {administra && (
               <a
                 href={`${base}/admin/plan`}
-                className="inline-flex min-h-[40px] flex-none items-center rounded-[11px] bg-[#C6FF3D] px-3 font-bold text-ink"
+                className="inline-flex min-h-[40px] flex-none items-center rounded-[11px] bg-[#DEEF5D] px-3 font-bold text-ink"
               >
                 {estado.boton}
                 {comercial === 'PRUEBA' && liteMes !== null && (
@@ -234,7 +234,7 @@ export default async function AdminInicioPage() {
                     return (
                       <li key={p.titulo} className="flex items-start gap-3">
                         {p.hecho ? (
-                          <span className="grid size-8 flex-none place-items-center rounded-full bg-[#C6FF3D] text-ink">
+                          <span className="grid size-8 flex-none place-items-center rounded-full bg-[#DEEF5D] text-ink">
                             <Icono nombre="check" tam={18} grosor={2.4} />
                             <span className="sr-only">Hecho:</span>
                           </span>
@@ -267,8 +267,8 @@ export default async function AdminInicioPage() {
                 </ol>
               </section>
             ) : pasos && administra && faltan.length > 0 ? (
-              <div className="wl-entra flex items-center gap-3 rounded-[18px] bg-[#ECFFBF] px-4 py-3">
-                <span className="grid size-8 flex-none place-items-center rounded-full bg-[#C6FF3D] text-ink">
+              <div className="wl-entra flex items-center gap-3 rounded-[18px] bg-[#F2F8C6] px-4 py-3">
+                <span className="grid size-8 flex-none place-items-center rounded-full bg-[#DEEF5D] text-ink">
                   <Icono nombre="check" tam={18} grosor={2.4} />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -281,7 +281,7 @@ export default async function AdminInicioPage() {
                       ? `${base}/admin/marca#logotipo`
                       : `${base}/admin/datos`
                   }
-                  className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-[#6C3BFF] underline underline-offset-4"
+                  className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-[#6C63F0] underline underline-offset-4"
                 >
                   Completar
                 </a>
@@ -318,7 +318,7 @@ export default async function AdminInicioPage() {
                 <h2 className="text-[17px] font-semibold">Sellos esta semana</h2>
                 <a
                   href={`${base}/admin/lealtad/analitica`}
-                  className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-[#6C3BFF]"
+                  className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-[#6C63F0]"
                 >
                   Ver números
                 </a>
@@ -352,7 +352,7 @@ export default async function AdminInicioPage() {
                 href={`${base}/admin/arcade`}
                 className={`${TARJETA} flex min-h-[64px] items-center gap-3 px-4 py-3 text-ink`}
               >
-                <span className="grid size-9 flex-none place-items-center rounded-[12px] bg-[#ECFFBF] text-[#120A2A]">
+                <span className="grid size-9 flex-none place-items-center rounded-[12px] bg-[#F2F8C6] text-[#26252B]">
                   <Icono nombre="juegos" tam={20} />
                 </span>
                 {elegirPremios ? (

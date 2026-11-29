@@ -88,7 +88,7 @@ export function FormularioMensaje({
               type="submit"
               formAction={enviar}
               disabled={enviando}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#6C3BFF] px-5 text-[15px] font-semibold text-white disabled:opacity-50"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#6C63F0] px-5 text-[15px] font-semibold text-white disabled:opacity-50"
             >
               {enviando ? 'Enviando…' : `Sí, enviar a ${clientes}`}
             </button>

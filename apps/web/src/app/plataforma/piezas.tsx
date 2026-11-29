@@ -8,7 +8,7 @@ import { estadoDelClub } from '@/lib/plataforma/panel';
 import { AnularPago } from './FormulariosFicha';
 
 const TARJETA =
-  'rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white transition-shadow hover:shadow-[0_18px_36px_-22px_rgba(18,10,42,.5)]';
+  'rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white transition-shadow hover:shadow-[0_18px_36px_-22px_rgba(38,37,43,.5)]';
 
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
@@ -34,25 +34,25 @@ export function TarjetaAcceso({
       {...(externa ? { target: '_blank', rel: 'noreferrer' } : {})}
       className={`group flex min-h-[124px] flex-col justify-between gap-3 p-4 sm:min-h-[132px] sm:gap-4 sm:p-5 ${principal ? 'col-span-2 sm:col-span-1' : ''} ${
         principal
-          ? 'rounded-[20px] bg-[#120A2A] text-[#FFF6EA] transition-shadow hover:shadow-[0_18px_36px_-18px_rgba(18,10,42,.75)]'
+          ? 'rounded-[20px] bg-[#6C63F0] text-white transition-shadow hover:shadow-[0_18px_36px_-18px_rgba(38,37,43,.75)]'
           : `${TARJETA} text-ink`
       }`}
     >
       <span className="flex items-start justify-between">
         <span
-          className={`grid size-[42px] place-items-center rounded-[13px] ${principal ? 'bg-[#C6FF3D] text-[#120A2A]' : 'bg-crumb text-ink'}`}
+          className={`grid size-[42px] place-items-center rounded-[13px] ${principal ? 'bg-[#DEEF5D] text-[#26252B]' : 'bg-crumb text-ink'}`}
         >
           <Icono nombre={icono} tam={22} />
         </span>
         <Icono
           nombre={externa ? 'externo' : 'chevron'}
           tam={18}
-          className={`mt-1 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none ${principal ? 'text-[#FFF6EA]/70' : 'text-[#5A4F63]'}`}
+          className={`mt-1 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none ${principal ? 'text-white/70' : 'text-[#55545C]'}`}
         />
       </span>
       <span className="grid gap-0.5">
         <b className="font-display text-[19px] font-semibold">{titulo}</b>
-        <span className={`text-[14px] ${principal ? 'text-[#FFF6EA]/75' : 'text-[#5A4F63]'}`}>
+        <span className={`text-[14px] ${principal ? 'text-white/75' : 'text-[#55545C]'}`}>
           {linea}
         </span>
       </span>
@@ -72,11 +72,11 @@ export function Cifra({
 }) {
   return (
     <div className="rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white p-5">
-      <p className="text-[14px] font-semibold text-[#5A4F63]">{etiqueta}</p>
+      <p className="text-[14px] font-semibold text-[#55545C]">{etiqueta}</p>
       <p className="mt-1 font-display text-[34px] leading-none font-semibold text-ink tabular-nums">
         {valor.toLocaleString('es-MX')}
       </p>
-      <p className="mt-2 text-[13px] text-[#5A4F63]">{contexto}</p>
+      <p className="mt-2 text-[13px] text-[#55545C]">{contexto}</p>
     </div>
   );
 }
@@ -193,7 +193,7 @@ export function RenglonClub({ fila }: { fila: NegocioEnLista }) {
         <Sello fila={fila} />
         <span className="grid min-w-0 flex-1 gap-0.5">
           <b className="truncate text-[17px] font-semibold text-ink">{negocio.nombre}</b>
-          <span className="truncate text-[13px] text-[#5A4F63]">
+          <span className="truncate text-[13px] text-[#55545C]">
             /{negocio.slug} · {plural(sucursales, 'sucursal', 'sucursales')} ·{' '}
             {plural(tarjetas, 'tarjeta', 'tarjetas')}
           </span>
@@ -202,7 +202,7 @@ export function RenglonClub({ fila }: { fila: NegocioEnLista }) {
         <Icono
           nombre="chevron"
           tam={18}
-          className="hidden flex-none text-[#5A4F63] transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none sm:block"
+          className="hidden flex-none text-[#55545C] transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none sm:block"
         />
       </a>
     </li>
@@ -248,7 +248,7 @@ export function ListaPagos({
 }) {
   if (pagos.length === 0) {
     return (
-      <p className="text-[15px] text-[#5A4F63]">
+      <p className="text-[15px] text-[#55545C]">
         Sin pagos registrados.{' '}
         {conClub
           ? 'Se registran desde la ficha de cada club.'
@@ -284,7 +284,7 @@ export function ListaPagos({
               {pesosDeCentavos(p.centavos)}
             </span>
           </div>
-          <p className="text-[13px] text-[#5A4F63]">
+          <p className="text-[13px] text-[#55545C]">
             {fechaCorta(p.fecha)} · pagado hasta el {fechaCorta(p.hasta)} · {p.registro}
             {p.nota ? ` · ${p.nota}` : ''}
           </p>

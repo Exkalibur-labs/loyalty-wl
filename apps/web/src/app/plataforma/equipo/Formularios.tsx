@@ -45,7 +45,7 @@ function Resultado({ estado }: { estado: EstadoEquipo }) {
             onClick={() => {
               void navigator.clipboard?.writeText(estado.enlace!).then(() => setCopiado(true));
             }}
-            className="min-h-[40px] justify-self-start rounded-full bg-[#C6FF3D] px-4 text-[14px] font-semibold text-[#120A2A]"
+            className="min-h-[40px] justify-self-start rounded-full bg-[#DEEF5D] px-4 text-[14px] font-semibold text-[#26252B]"
           >
             {copiado ? 'Copiado' : 'Copiar enlace'}
           </button>

@@ -46,7 +46,7 @@ export default async function EquipoPage({
                         {c.nombre}
                         {yo ? ' (tú)' : ''}
                       </b>
-                      <span className="text-[14px] break-all text-[#5A4F63]">{c.email}</span>
+                      <span className="text-[14px] break-all text-[#55545C]">{c.email}</span>
                     </span>
                     <span className="flex flex-wrap gap-1.5">
                       {!c.activa && (
@@ -64,7 +64,7 @@ export default async function EquipoPage({
                       )}
                     </span>
                   </div>
-                  <p className="text-[13px] text-[#5A4F63]">
+                  <p className="text-[13px] text-[#55545C]">
                     Último acceso: {hace(c.ultimoAcceso)} ·{' '}
                     {c.invitadaPor ? `invitada por ${c.invitadaPor}` : 'creada en la terminal'}
                   </p>
@@ -81,7 +81,7 @@ export default async function EquipoPage({
         </Panel>
 
         <Panel icono="nuevo" titulo="Invitar a alguien">
-          <p className="mb-4 max-w-prose text-[14px] text-[#5A4F63]">
+          <p className="mb-4 max-w-prose text-[14px] text-[#55545C]">
             Su cuenta nace sin contraseña. Con el enlace (un solo uso, 72 horas) la elige ella
             misma. Tendrá los mismos permisos que tú: dar de alta, cobrar, borrar clubes y escribir
             a los dueños.

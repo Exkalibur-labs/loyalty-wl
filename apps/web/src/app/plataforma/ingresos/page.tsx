@@ -29,11 +29,11 @@ function CifraDinero({
 }) {
   return (
     <div className="rounded-[20px] border-[1.5px] border-[#E8D8C6] bg-white p-5">
-      <p className="text-[14px] font-semibold text-[#5A4F63]">{etiqueta}</p>
+      <p className="text-[14px] font-semibold text-[#55545C]">{etiqueta}</p>
       <p className="mt-1 font-display text-[30px] leading-none font-semibold text-ink tabular-nums">
         {valor}
       </p>
-      <p className="mt-2 text-[13px] text-[#5A4F63]">{contexto}</p>
+      <p className="mt-2 text-[13px] text-[#55545C]">{contexto}</p>
     </div>
   );
 }
@@ -104,10 +104,10 @@ export default async function IngresosPage({
           <ol className="grid gap-2.5" aria-label="Ingreso por mes">
             {meses.map((m) => (
               <li key={m.mes} className="grid grid-cols-[4.5rem_1fr_6.5rem] items-center gap-3">
-                <span className="text-[14px] text-[#5A4F63]">{nombreMes(m.mes)}</span>
+                <span className="text-[14px] text-[#55545C]">{nombreMes(m.mes)}</span>
                 <span className="h-[14px] overflow-hidden rounded-full bg-crumb">
                   <span
-                    className="block h-full rounded-full bg-[#120A2A]"
+                    className="block h-full rounded-full bg-[#6C63F0]"
                     style={{ width: `${Math.round((m.centavos / maximo) * 100)}%` }}
                   />
                 </span>
@@ -126,7 +126,7 @@ export default async function IngresosPage({
           contador={renovaciones.length > 0 ? String(renovaciones.length) : undefined}
         >
           {renovaciones.length === 0 ? (
-            <p className="text-[15px] text-[#5A4F63]">Nada vence en los próximos 30 días.</p>
+            <p className="text-[15px] text-[#55545C]">Nada vence en los próximos 30 días.</p>
           ) : (
             <ul className="grid text-[15px]">
               {renovaciones.map((r) => {
@@ -147,7 +147,7 @@ export default async function IngresosPage({
                         {negocio.nombre}
                       </a>
                       <span
-                        className={`text-[13px] ${r.dias <= 3 ? 'font-semibold text-[#8C231B]' : 'text-[#5A4F63]'}`}
+                        className={`text-[13px] ${r.dias <= 3 ? 'font-semibold text-[#8C231B]' : 'text-[#55545C]'}`}
                       >
                         {r.concepto === 'ARCADE' ? 'Juega y gana' : 'Lite'} ·{' '}
                         {r.dias < 0

@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic';
 
 const TARJETA =
   'rounded-[22px] border-[1.5px] border-[#E8D8C6] bg-white p-5 shadow-[0_18px_40px_-30px_rgba(6,35,28,.5)]';
-const SUAVE = 'text-[#5A4F63]';
+const SUAVE = 'text-[#55545C]';
 
 const numero = (n: number) => n.toLocaleString('es-MX');
 const plural = (n: number, uno: string, varios: string) => `${numero(n)} ${n === 1 ? uno : varios}`;
@@ -68,7 +68,7 @@ export default async function RegalosPage() {
           <h2 className="flex flex-wrap items-center gap-2 text-[20px]">
             {titulo}
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${encendido ? 'bg-[#E9F9D6] text-[#2E5D0B]' : 'bg-[#F1ECE6] text-[#5A4F63]'}`}
+              className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${encendido ? 'bg-[#E9F9D6] text-[#2E5D0B]' : 'bg-[#F1ECE6] text-[#55545C]'}`}
             >
               {encendido ? 'Encendido' : 'Apagado'}
             </span>

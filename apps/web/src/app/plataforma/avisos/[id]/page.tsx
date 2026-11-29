@@ -75,7 +75,7 @@ export default async function AvisoPage({
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <p className="mt-3 text-[13px] text-[#5A4F63]">
+            <p className="mt-3 text-[13px] text-[#55545C]">
               También quedó en «Avisos» dentro del panel de {aviso.clubes}{' '}
               {aviso.clubes === 1 ? 'club' : 'clubes'}.
             </p>
@@ -90,7 +90,7 @@ export default async function AvisoPage({
             }
           >
             {destinatarios.length === 0 ? (
-              <p className="text-[15px] text-[#5A4F63]">
+              <p className="text-[15px] text-[#55545C]">
                 {aviso.estado === 'ENVIADO'
                   ? 'Este aviso es anterior al registro por destinatario: solo se sabe cuántos correos salieron.'
                   : 'Todavía no sale.'}
@@ -119,7 +119,7 @@ export default async function AvisoPage({
                       >
                         <span className="grid min-w-0 gap-0.5">
                           <b className="font-semibold text-ink">{d.club}</b>
-                          <span className="text-[13px] break-all text-[#5A4F63]">
+                          <span className="text-[13px] break-all text-[#55545C]">
                             {d.nombre ? `${d.nombre} · ` : ''}
                             {d.email}
                           </span>
@@ -145,7 +145,7 @@ export default async function AvisoPage({
                     );
                   })}
                 </ul>
-                <p className="mt-3 max-w-prose text-[13px] text-[#5A4F63]">
+                <p className="mt-3 max-w-prose text-[13px] text-[#55545C]">
                   «Enviado» quiere decir que Resend lo aceptó. «Actualizar estados» pregunta a
                   Resend si se entregó, rebotó o se abrió (los abiertos solo se ven si el
                   seguimiento de aperturas está encendido en Resend). WhatsApp abre el chat con el

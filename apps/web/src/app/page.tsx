@@ -14,8 +14,8 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   if (await negocioDeLaPeticion()) return {};
   return metadatosDelSitio(
-    'Programa de lealtad digital para tu negocio',
-    'La tarjeta de sellos de tu negocio en el celular de tus clientes. Sin app y sin papel. Con juegos que dan promociones y mensajes a tus clientes.',
+    'Club de lealtad para tu negocio',
+    'Gánate la lealtad de tus clientes: la tarjeta de sellos de tu negocio en la Wallet de su celular, con juegos que dan cupones y novedades para tu club.',
   );
 }
 

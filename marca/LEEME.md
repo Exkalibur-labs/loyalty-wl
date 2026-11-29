@@ -16,15 +16,15 @@ Elegida por Jano el 21 nov 2026 (mezcla de las rutas 03 y 04). Hoja de marca com
 
 | Nombre | Código | Uso |
 | --- | --- | --- |
-| Noche | `#120A2A` | Tarjeta, texto, fondos oscuros |
-| Lima | `#C6FF3D` | Sellos, filo de la tarjeta, acentos sobre oscuro |
-| Coral | `#FF5B3A` | Premio, píxel del logotipo sobre claro |
-| Violeta | `#6C3BFF` | Botones y enlaces sobre fondo claro (texto blanco) |
-| Crema | `#FFF6EA` | Fondo claro |
+| Noche | `#26252B` | Tarjeta, texto, fondos oscuros |
+| Lima | `#DEEF5D` | Sellos, filo de la tarjeta, acentos sobre oscuro |
+| Coral | `#6C63F0` | Premio, píxel del logotipo sobre claro |
+| Violeta | `#6C63F0` | Botones y enlaces sobre fondo claro (texto blanco) |
+| Crema | `#FBFBFA` | Fondo claro |
 
 ## Tipografía
 
-- **Fredoka 600**: logotipo y títulos.
+- **DM Sans 600**: logotipo y títulos.
 - **Onest**: texto.
 
 Las dos son de Google Fonts con licencia SIL Open Font License: se pueden usar en web, impresos y anuncios sin pagar.
@@ -39,3 +39,20 @@ Las dos son de Google Fonts con licencia SIL Open Font License: se pueden usar e
 ## Pendiente antes de imprimir o registrar
 
 Buscar marcas parecidas en el IMPI (clases 35 y 42).
+
+## Actualización de noviembre de 2026: «Lila, lima y violeta»
+
+El isotipo y el nombre no cambian; cambian los colores y la letra. Todos los archivos de esta carpeta ya están en la versión nueva.
+
+| Color | Código | Uso |
+| --- | --- | --- |
+| Violeta | `#6C63F0` | Botones, tarjeta de atrás del isotipo, acento sobre fondo claro |
+| Lima | `#DEEF5D` | Sellos, rellenos con texto oscuro |
+| Lila | `#E3C2F3` | Fondos de bloques e íconos, sello de premio |
+| Gris carbón | `#26252B` | Texto y la tarjeta del isotipo; solo detalles, sin superficies grandes |
+| Claro | `#FBFBFA` | Fondo |
+
+- Letra: DM Sans (700 en logotipo y títulos). Licencia OFL.
+- Sobre violeta la letra va en blanco; sobre lila y lima, en gris carbón. La lima no va como texto sobre fondo claro.
+- Mensaje principal: «Gánate la lealtad de tus clientes».
+- Los nombres de color de las secciones anteriores («noche», «coral», «crema») se refieren a la paleta previa; los códigos de este archivo ya son los nuevos.

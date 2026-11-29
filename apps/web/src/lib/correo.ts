@@ -237,7 +237,7 @@ const COLOR = /^#[0-9a-f]{6}$/i;
  * la misma razón que la plantilla.
  */
 const LOGOTIPO_CORREO =
-  'club<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#C6FF3D;margin:0 3px;vertical-align:2px"></span>lealtad';
+  'club<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#DEEF5D;margin:0 3px;vertical-align:2px"></span>lealtad';
 
 /** Pone el nombre y los colores del negocio en un correo armado con la plantilla. */
 async function vestirCorreo(html: string): Promise<string> {
@@ -245,11 +245,11 @@ async function vestirCorreo(html: string): Promise<string> {
   const nombre = negocio?.nombre ?? process.env.RESEND_FROM_NAME ?? 'club-lealtad';
   // Sin negocio (correos del sitio, como la bienvenida): colores de club-lealtad.
   const fondo =
-    negocio && COLOR.test(negocio.marca.colores.fondo) ? negocio.marca.colores.fondo : '#120A2A';
+    negocio && COLOR.test(negocio.marca.colores.fondo) ? negocio.marca.colores.fondo : '#6C63F0';
   const sobre =
     negocio && COLOR.test(negocio.marca.colores.sobreFondo)
       ? negocio.marca.colores.sobreFondo
-      : '#FFF6EA';
+      : '#FFFFFF';
   return html
     .replaceAll(HUECO_NOMBRE, negocio ? escapar(nombre) : LOGOTIPO_CORREO)
     .replaceAll(HUECO_FONDO, fondo)

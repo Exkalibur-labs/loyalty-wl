@@ -115,7 +115,7 @@ export default async function AvisosPage({
                     className="grid gap-2 border-t border-[#EFE3D3] py-3 first:border-t-0"
                   >
                     <b className="text-[16px] font-semibold text-ink">{a.asunto}</b>
-                    <span className="text-[13px] text-[#5A4F63]">
+                    <span className="text-[13px] text-[#55545C]">
                       Sale el {a.programadoPara ? cuando(a.programadoPara) : '—'} · {a.audiencia} ·
                       lo programó {a.enviadoPor}
                     </span>
@@ -132,7 +132,7 @@ export default async function AvisosPage({
             contador={pasados.length > 0 ? String(pasados.length) : undefined}
           >
             {pasados.length === 0 ? (
-              <p className="text-[15px] text-[#5A4F63]">
+              <p className="text-[15px] text-[#55545C]">
                 Todavía no has enviado avisos. Aquí queda cada uno con su fecha y a quién le llegó.
               </p>
             ) : (
@@ -146,7 +146,7 @@ export default async function AvisosPage({
                       <b className="text-[16px] font-semibold text-ink underline decoration-[#E8D8C6] underline-offset-4">
                         {a.asunto}
                       </b>
-                      <span className="text-[13px] text-[#5A4F63]">
+                      <span className="text-[13px] text-[#55545C]">
                         {a.estado === 'CANCELADO'
                           ? `Cancelado · iba a ${a.audiencia}`
                           : a.estado === 'ENVIANDO'
@@ -166,7 +166,7 @@ export default async function AvisosPage({
             contador={plantillas.length > 0 ? String(plantillas.length) : undefined}
           >
             {plantillas.length === 0 ? (
-              <p className="text-[15px] text-[#5A4F63]">
+              <p className="text-[15px] text-[#55545C]">
                 Guarda un aviso como plantilla desde el formulario para reutilizarlo.
               </p>
             ) : (
@@ -178,7 +178,7 @@ export default async function AvisosPage({
                   >
                     <span className="grid gap-0.5">
                       <b className="text-[15px] font-semibold text-ink">{p.nombre}</b>
-                      <span className="text-[13px] text-[#5A4F63]">{p.asunto}</span>
+                      <span className="text-[13px] text-[#55545C]">{p.asunto}</span>
                     </span>
                     <BorrarPlantilla id={p.id} nombre={p.nombre} />
                   </li>
