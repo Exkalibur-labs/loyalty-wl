@@ -323,7 +323,14 @@ export function Pasos({
 }
 
 /** Banda final con el botón de contacto. */
-export function Cierre({ titulo }: { titulo: string }) {
+export function Cierre({
+  titulo,
+  empezar = false,
+}: {
+  titulo: string;
+  /** En el inicio, el botón lleva a crear el club en vez de a WhatsApp. */
+  empezar?: boolean;
+}) {
   const trazo: CSSProperties = { border: '3px dashed currentColor', opacity: 0.35 };
   return (
     <section className="band" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -349,10 +356,16 @@ export function Cierre({ titulo }: { titulo: string }) {
         <h2 className="d h2 rise" style={{ flex: '1 1 480px', minWidth: 0 }}>
           {titulo}
         </h2>
-        <a href={enlaceWhatsApp()} className="btn inv" style={{ gap: 10 }}>
-          <IconoSitio nombre="whatsapp" tam={22} />
-          Escríbenos por WhatsApp
-        </a>
+        {empezar ? (
+          <Link href="/empezar" className="btn inv">
+            Crea tu club gratis
+          </Link>
+        ) : (
+          <a href={enlaceWhatsApp()} className="btn inv" style={{ gap: 10 }}>
+            <IconoSitio nombre="whatsapp" tam={22} />
+            Escríbenos por WhatsApp
+          </a>
+        )}
       </div>
     </section>
   );

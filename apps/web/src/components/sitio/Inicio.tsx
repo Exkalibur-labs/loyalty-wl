@@ -238,7 +238,7 @@ export async function Inicio() {
             <h1 className="d h1" style={{ textWrap: 'initial' }}>
               Gánate la
               <br />
-              <svg className="fl" viewBox="0 0 92 40" aria-hidden="true">
+              <svg className="chev" viewBox="0 0 92 40" aria-hidden="true">
                 <path d="M0 2h10l12 18-12 18H0l12-18zM23 2h10l12 18-12 18H23l12-18zM46 2h10l12 18-12 18H46l12-18zM69 2h10l12 18-12 18H69l12-18z" />
               </svg>
               lealtad
@@ -543,7 +543,7 @@ export async function Inicio() {
         </div>
       </section>
 
-      <Cierre titulo="Ve cómo queda tu tarjeta con tu marca" />
+      <Cierre titulo="Ve cómo queda tu tarjeta con tu marca" empezar />
     </Marco>
   );
 }
