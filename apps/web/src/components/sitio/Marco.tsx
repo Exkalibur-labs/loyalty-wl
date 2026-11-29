@@ -8,7 +8,7 @@ import { enlaceWhatsAppServicio } from '@/lib/contacto';
 import { Burbuja, IconoSitio, iconoPara, type NombreIconoSitio } from './Iconos';
 import { PixelMeta } from './Medicion';
 import { minimo } from './medidas';
-import '@fontsource-variable/fredoka';
+import '@fontsource-variable/dm-sans';
 import './sitio.css';
 
 /**
@@ -98,14 +98,14 @@ export function Marco({
             >
               Entrar
             </Link>
-            <Link href="/empezar" className="btn sm">
-              Prueba gratis
+            <Link href="/empezar" className="btn sm lima">
+              Crea tu club gratis
             </Link>
           </nav>
         </div>
       </header>
       <main id="contenido">{children}</main>
-      <footer className="dk">
+      <footer className="pie">
         <div
           className="wrap row"
           style={{
@@ -117,8 +117,8 @@ export function Marco({
           }}
         >
           <div className="col" style={{ gap: 4 }}>
-            <Logo enlace={false} oscuro />
-            <span style={{ color: 'var(--dark-muted)' }}>
+            <Logo enlace={false} />
+            <span style={{ color: 'var(--muted)' }}>
               Un servicio de Exkalibur Consulting · Xalapa, Veracruz
             </span>
           </div>

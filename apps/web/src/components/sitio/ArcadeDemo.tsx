@@ -87,13 +87,21 @@ function Miniatura({ nombre, tema }: { nombre: string; tema: TemaArcade }) {
   return <canvas ref={ref} aria-hidden="true" style={{ width: 44, height: 44 }} />;
 }
 
-export function ArcadeDemo() {
+export function ArcadeDemo({
+  cupon = false,
+  juegos = JUGABLES,
+}: {
+  /** En el inicio: al terminar la partida se muestra un cupón de ejemplo. */
+  cupon?: boolean;
+  /** Juegos que se ofrecen; por omisión, todos. */
+  juegos?: readonly IdJugable[];
+}) {
   const raiz = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const motor = useRef<Motor | null>(null);
   const presionado = useRef(false);
   const [giro, setGiro] = useState<Giro>(GIROS[0]);
-  const [juego, setJuego] = useState<IdJugable>('atrapa');
+  const [juego, setJuego] = useState<IdJugable>(juegos[0] ?? 'atrapa');
   const [fase, setFase] = useState<Fase>('inicio');
   const [marcador, setMarcador] = useState<Marcador | null>(null);
   const [fin, setFin] = useState<{ puntos: number; nivel: number } | null>(null);
@@ -254,7 +262,7 @@ export function ArcadeDemo() {
         <div className="col" style={{ gap: 10 }}>
           <span className="sm2">2. Elige un juego</span>
           <div className="arc-juegos" role="group" aria-label="Juegos">
-            {JUGABLES.map((id) => (
+            {juegos.map((id) => (
               <button
                 key={id}
                 type="button"
@@ -269,11 +277,18 @@ export function ArcadeDemo() {
             ))}
           </div>
         </div>
-        <p className="p" style={{ maxWidth: '30em' }}>
-          Así lo ven tus clientes en su tarjeta: con tus colores, tu inicial y tus productos. Cada
-          partida cuenta para retos como «Haz {META} puntos en una partida esta semana» →{' '}
-          <b style={{ color: 'var(--ink)' }}>{giro.promo}</b>.
-        </p>
+        {cupon ? (
+          <p className="p" style={{ maxWidth: '30em' }}>
+            Así lo ven tus clientes: con tus colores, tu inicial y tus productos. Al terminar ganan
+            un cupón que <b style={{ color: 'var(--ink)' }}>tú defines</b>.
+          </p>
+        ) : (
+          <p className="p" style={{ maxWidth: '30em' }}>
+            Así lo ven tus clientes en su tarjeta: con tus colores, tu inicial y tus productos. Cada
+            partida cuenta para retos como «Haz {META} puntos en una partida esta semana» →{' '}
+            <b style={{ color: 'var(--ink)' }}>{giro.promo}</b>.
+          </p>
+        )}
       </div>
 
       <div className={jugando ? 'arc-pantalla jugando' : 'arc-pantalla'}>
@@ -325,7 +340,31 @@ export function ArcadeDemo() {
               </button>
             </div>
           )}
-          {fase === 'fin' && fin && (
+          {fase === 'fin' && fin && cupon && (
+            <div className="arc-aviso">
+              <span className="sm2">
+                {fin.puntos} puntos en {nombreDe(juego)}
+              </span>
+              <div className="cup">
+                <span className="sm2">Cupón de ejemplo</span>
+                <b className="d" style={{ fontSize: 56, lineHeight: 1 }}>
+                  10%
+                </b>
+                <b>de descuento en tu siguiente visita</b>
+                <code>EJEMPLO-10</code>
+              </div>
+              <span className="sm2">Así gana tu cliente. Los cupones los decides tú.</span>
+              <div className="row" style={{ gap: 10, justifyContent: 'center' }}>
+                <button type="button" className="btn sm" onClick={jugar}>
+                  Otra vez
+                </button>
+                <button type="button" className="tab" onClick={() => setFase('inicio')}>
+                  Otro juego
+                </button>
+              </div>
+            </div>
+          )}
+          {fase === 'fin' && fin && !cupon && (
             <div className="arc-aviso">
               <span className="sm2">Tu partida de {nombreDe(juego)}</span>
               <b className="d" style={{ fontSize: 56, lineHeight: 1 }}>
