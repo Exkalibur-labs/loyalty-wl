@@ -49,7 +49,7 @@ Pedido por Jano: un loader con el logotipo en movimiento al cargar páginas y al
 
 ## Decisiones de Jano
 
-- Todos los botones de contacto van a WhatsApp (`WL_CONTACTO_WHATSAPP`; si falta, +52 2222 5513 73). Más adelante irá a un contacto único con un agente de IA.
+- Todos los botones de contacto van a WhatsApp (`WL_CONTACTO_WHATSAPP`, hoy +52 228 362 0264; única fuente en `apps/web/src/lib/contacto.ts`, sin número escrito en el código: si la variable falta, el botón queda en «#» y se registra el aviso). Más adelante irá a un contacto único con un agente de IA.
 - La gamificación se ofrece como servicio adicional en Lite y en Privada.
 - Poco texto, fondos en movimiento, contenido que aparece al pasar el cursor y secciones que entran con el scroll.
 

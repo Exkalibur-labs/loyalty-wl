@@ -14,6 +14,7 @@ export * from './marca/color';
 export * from './marca/combinaciones';
 export * from './marca/direccion';
 export * from './alta/giros';
+export * from './alta/origen';
 export * from './alta/prueba';
 export * from './alta/avisos';
 export * from './alta/actividad';

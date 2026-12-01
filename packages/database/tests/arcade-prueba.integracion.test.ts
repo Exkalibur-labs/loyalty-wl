@@ -4,7 +4,7 @@ import { vencimientoDePrueba } from '@wl/domain';
 import type * as ModuloBd from '../src/index';
 import { CON_BD, comoDuenio, negocioDePrueba } from './ayuda';
 
-/** «Juega y gana» viene incluido en la prueba de 7 días de los clubes del asistente. */
+/** «Juega y gana» viene incluido en la prueba de los clubes del asistente. */
 describe.skipIf(!CON_BD)('Juega y gana en la prueba', () => {
   let db: typeof ModuloBd;
   let negocio: ModuloBd.Negocio;

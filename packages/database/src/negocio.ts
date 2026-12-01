@@ -11,9 +11,12 @@ import {
   leerAvisos,
   leerPermisosArcade,
   leerRegalos,
+  origenDeCampana,
+  origenParaGuardar,
   type AjustesRegalos,
   type AvisosDelClub,
   type ColoresMarca,
+  type EtiquetasUtm,
   type PermisosArcade,
 } from '@wl/domain';
 
@@ -157,6 +160,15 @@ export interface AltaNegocio {
   readonly whatsapp: string;
   /** Página desde la que llegó: "belleza", "cafeterias" o "empezar". */
   readonly origen: string;
+  /**
+   * Etiquetas de campaña del anuncio por el que llegó (`utm_source`,
+   * `utm_medium`, `utm_campaign`, `utm_content`). Solo las que traía; ausente
+   * si no vino de un anuncio o el club es anterior a esta medición. Sin datos
+   * personales: ver `origen.ts` en el dominio.
+   */
+  readonly utm?: EtiquetasUtm;
+  /** Primera página del sitio de la visita en que se creó el club: "/cafeterias". */
+  readonly entrada?: string;
   /** Versión de los términos y del aviso de privacidad que aceptó al crear el club. */
   readonly legal: string;
   /** Huella de la red desde la que se creó (no la IP): frena altas en ráfaga. */
@@ -282,6 +294,11 @@ export function leerAjustesMensajes(json: unknown): AjustesMensajes | null {
   };
 }
 
+function leerOrigenDeCampana(a: Desconocido): { utm?: EtiquetasUtm; entrada?: string } {
+  const utm = objeto(a.utm);
+  return origenParaGuardar(origenDeCampana((k) => (k === 'entrada' ? a.entrada : utm[k])));
+}
+
 function leerAlta(json: unknown): AltaNegocio | null {
   const a = objeto(json);
   const correo = texto(a.correo);
@@ -292,6 +309,8 @@ function leerAlta(json: unknown): AltaNegocio | null {
     correo,
     whatsapp,
     origen: texto(a.origen) ?? '',
+    // Se vuelve a limpiar al leer: lo guardado nunca debe sacar otra cosa que etiquetas.
+    ...leerOrigenDeCampana(a),
     legal: texto(a.legal) ?? '',
     ...(texto(a.red) ? { red: texto(a.red)! } : {}),
   };

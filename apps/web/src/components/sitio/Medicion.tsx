@@ -5,8 +5,8 @@ import { useEffect } from 'react';
 
 import { medir } from '@/lib/medicion';
 
-/** Una visita por página del sitio, también al navegar sin recargar. */
-export function PixelMeta() {
+/** Una visita por página del sitio (Meta y Google), también al navegar sin recargar. */
+export function MedirPagina() {
   const ruta = usePathname();
   useEffect(() => {
     medir('PageView');

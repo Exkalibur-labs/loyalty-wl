@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { Apartado, Correo, Documento, TITULAR } from '@/components/sitio/Legal';
 import { Marco } from '@/components/sitio/Marco';
-import { MEDICION_ACTIVA } from '@/lib/medicion';
+import { MEDICION_ACTIVA, MEDICION_GOOGLE, MEDICION_META } from '@/lib/medicion';
 import { exigirSitioDelServicio, metadatosDelSitio } from '@/lib/sitio';
 
 export const dynamic = 'force-dynamic';
@@ -11,6 +11,22 @@ export const metadata = metadatosDelSitio(
   'Aviso de privacidad',
   'Cómo trata club-lealtad los datos de los negocios que usan el servicio y de sus clientes.',
 );
+
+/** Quién mide en el sitio, redactado según lo que esté encendido. */
+const PROVEEDORES_DE_MEDICION =
+  MEDICION_META && MEDICION_GOOGLE
+    ? 'el pixel de Meta y Google Analytics'
+    : MEDICION_GOOGLE
+      ? 'Google Analytics'
+      : 'el pixel de Meta';
+
+/** Cómo rechazar cada medición encendida, para el apartado de cookies. */
+const FORMAS_DE_RECHAZO = [
+  MEDICION_META && 'desde la configuración de anuncios de tu cuenta de Meta',
+  MEDICION_GOOGLE && 'con el complemento de inhabilitación de Google Analytics',
+]
+  .filter(Boolean)
+  .join(' o ');
 
 /**
  * Aviso de privacidad del servicio club-lealtad (dueños y negocios). El aviso
@@ -68,10 +84,11 @@ export default async function Privacidad() {
               proveedor de cobro.
             </li>
             <li>
-              <b>De uso:</b> la página por la que llegaste, los registros de acceso a tu panel
-              (fecha, dirección IP y navegador), las operaciones de caja y una huella cifrada de la
-              conexión desde la que creas tu club, que no permite saber tu dirección IP y solo sirve
-              para frenar altas abusivas.
+              <b>De uso:</b> la página por la que llegaste y, si venías de un anuncio, su campaña
+              (las etiquetas «utm» de la dirección, que no incluyen datos tuyos), los registros de
+              acceso a tu panel (fecha, dirección IP y navegador), las operaciones de caja y una
+              huella cifrada de la conexión desde la que creas tu club, que no permite saber tu
+              dirección IP y solo sirve para frenar altas abusivas.
             </li>
           </ul>
           <p>
@@ -107,8 +124,8 @@ export default async function Privacidad() {
             </li>
             {MEDICION_ACTIVA && (
               <li>
-                Medir, con el pixel de Meta, qué anuncios te trajeron al sitio y si creaste tu club,
-                para decidir dónde anunciarnos.
+                Medir, con {PROVEEDORES_DE_MEDICION}, qué anuncios te trajeron al sitio y si creaste
+                tu club, para decidir dónde anunciarnos.
               </li>
             )}
           </ul>
@@ -138,12 +155,20 @@ export default async function Privacidad() {
             fiscales con el Servicio de Administración Tributaria al facturar, y con autoridades
             cuando una ley o una orden lo exija.
           </p>
-          {MEDICION_ACTIVA && (
+          {MEDICION_META && (
             <p>
               En las páginas del sitio (nunca en las tarjetas ni en los paneles de los clubes), Meta
               Platforms recibe por medio de su pixel datos de navegación, como tu dirección IP, tu
               navegador y las páginas que visitas, para medir nuestros anuncios. Meta los trata
               también conforme a su propia política de privacidad.
+            </p>
+          )}
+          {MEDICION_GOOGLE && (
+            <p>
+              En las páginas del sitio (nunca en las tarjetas ni en los paneles de los clubes),
+              Google recibe por medio de Google Analytics datos de navegación, como tu dirección IP,
+              tu navegador y las páginas que visitas, para medir nuestros anuncios y el uso del
+              sitio. Google los trata también conforme a su propia política de privacidad.
             </p>
           )}
         </Apartado>
@@ -184,10 +209,11 @@ export default async function Privacidad() {
           {MEDICION_ACTIVA ? (
             <p>
               Usamos las cookies necesarias para mantener abierta tu sesión y recordar el club en el
-              que trabajas. Además, en las páginas del sitio usamos el pixel de Meta, que guarda
-              cookies para medir nuestros anuncios. Puedes rechazarlas bloqueando las cookies de
-              terceros en tu navegador o desde la configuración de anuncios de tu cuenta de Meta.
-              Nunca se usa en las tarjetas ni en los paneles de los clubes.
+              que trabajas. Además, en las páginas del sitio usamos {PROVEEDORES_DE_MEDICION} para
+              medir nuestros anuncios, y para ello se guardan cookies en tu navegador. Puedes
+              rechazarlas bloqueando las cookies de terceros en tu navegador
+              {FORMAS_DE_RECHAZO ? `, ${FORMAS_DE_RECHAZO}` : ''}. Esta medición nunca se usa en las
+              tarjetas ni en los paneles de los clubes.
             </p>
           ) : (
             <p>

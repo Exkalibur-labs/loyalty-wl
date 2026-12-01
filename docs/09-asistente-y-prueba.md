@@ -1,4 +1,4 @@
-# 09 · Asistente de alta, prueba de 7 días y embudo de la campaña
+# 09 · Asistente de alta, prueba de 15 días y embudo de la campaña
 
 Fecha: 21 nov 2026. Decisiones de Jano tomadas ese día y lo que se construyó con ellas.
 
@@ -6,7 +6,7 @@ Fecha: 21 nov 2026. Decisiones de Jano tomadas ese día y lo que se construyó c
 
 | Tema | Decisión |
 | --- | --- |
-| Oferta | Prueba gratis de 7 días naturales desde el registro, con todo Lite y sin tarjeta bancaria |
+| Oferta | Prueba gratis de 15 días naturales desde el registro (antes 7; decisión de Jano del 30 nov 2026), con todo Lite y sin tarjeta bancaria. La duración vive en una sola constante: `DIAS_PRUEBA` (`packages/domain/src/alta/prueba.ts`). Solo afecta a clubes nuevos: cada club guarda su propio `ajustes.pruebaVence` y los que ya existían conservan su fecha |
 | Precio de Lite | $269 al mes o $2,699 al año, IVA incluido |
 | Día 8 sin pago | El club se pausa (la caja no sella); las tarjetas se conservan 30 días y después se borra |
 | Cobro | Enlace de pago por WhatsApp y activación manual desde `/plataforma`; CFDI a quien lo pida |
@@ -28,7 +28,7 @@ Fecha: 21 nov 2026. Decisiones de Jano tomadas ese día y lo que se construyó c
 - **Páginas de destino**: `/belleza`, `/cafeterias` y `/empezar` (general). Las tres quedan como direcciones reservadas.
 - **Pantalla final** (`/empezar/listo`): enlace para elegir contraseña, enlace para sacar la propia tarjeta, QR de mostrador y dirección de la caja.
 - **Prueba y pausa**. `ajustes.pruebaVence` guarda el fin de la prueba; `estadoComercial` devuelve `PRUEBA`, `PAUSADO` o `ACTIVO`. Pausado: `acreditarVisita` rechaza con `PROGRAMA_PAUSADO` y `crearTarjeta` no crea. En prueba: tope de 200 tarjetas. No requiere tarea programada: se decide por fecha en cada operación.
-- **Plataforma**. La lista marca «En prueba» y «Prueba vencida»; la ficha muestra el contacto del alta y los botones «Registrar pago y activar» y «Dar 7 días de prueba desde hoy».
+- **Plataforma**. La lista marca «En prueba» y «Prueba vencida»; la ficha muestra el contacto del alta y los botones «Registrar pago y activar» y «Dar 15 días de prueba desde hoy» (el número sale de `DIAS_PRUEBA`).
 - **Giros y premios** en `packages/domain/src/alta/giros.ts`.
 - **Color por foto**: el navegador lee el color dominante y elige la más cercana de las 20 combinaciones. La foto no se sube.
 - El sitio muestra ya el precio de Lite y su botón principal lleva al asistente.
@@ -49,7 +49,8 @@ No hay: verificación de que el WhatsApp o el correo sean de quien los escribe, 
 - **Aviso por cada alta**: se manda por correo a `WL_AVISOS_CORREO` cuando el correo esté configurado; mientras, el club aparece en `/plataforma`.
 - **Aviso al dueño dentro de su panel** de cuántos días de prueba le quedan.
 - **Términos y aviso de privacidad del servicio**, con Jano como titular; faltan su domicilio y un correo de privacidad. Deben publicarse antes de pautar.
-- **Medición**: el pixel de Meta y los eventos del embudo ya están en el código, apagados. Se encienden poniendo `NEXT_PUBLIC_META_PIXEL_ID` (conjunto de datos «club-lealtad web») en las variables de Vercel de Producción y volviendo a publicar; el aviso de privacidad y `VERSION_LEGAL` cambian solos. Eventos: `PageView` (cada página del sitio), `ViewContent` (páginas de alta como `/belleza`), `AsistentePaso2`, `AsistentePaso3`, `Lead` (se envía el asistente), `CompleteRegistration` y `StartTrial` (club creado, una vez por club). Nunca en tarjetas ni paneles de clubes.
+- **Medición**: el pixel de Meta y Google Analytics 4 (GA4) comparten el mismo `medir()` (`apps/web/src/lib/medicion.ts`) y las mismas reglas: apagadas mientras falte su variable pública, solo en las páginas del sitio (nunca en tarjetas ni paneles de clubes). Se encienden poniendo `NEXT_PUBLIC_META_PIXEL_ID` (conjunto de datos «club-lealtad web») y/o `NEXT_PUBLIC_GA_MEASUREMENT_ID` (formato `G-…`) en las variables de Vercel de Producción y volviendo a publicar; el aviso de privacidad y `VERSION_LEGAL` cambian solos. Eventos de Meta: `PageView` (cada página del sitio), `ViewContent` (páginas de alta como `/belleza`), `AsistentePaso2`, `AsistentePaso3`, `Lead` (se envía el asistente), `CompleteRegistration` y `StartTrial` (club creado, una vez por club). Su par en GA4: `page_view`, `asistente_paso_2`, `asistente_paso_3`, `generate_lead` y `sign_up` (método `asistente`); `ViewContent` y `StartTrial` no se duplican allá. GA4 no deduplica: la pantalla final manda `sign_up` una sola vez por club y pestaña.
+- **Search Console**: el inicio del servicio (y solo él) lleva la etiqueta `google-site-verification` (`VERIFICACION_GOOGLE` en `apps/web/src/lib/sitio.ts`).
 - **Variables en Vercel** (21 nov: solo hay `DATABASE_URL`, `DIRECT_URL` y `CRON_SECRET`): faltan las de Apple Wallet, Google Wallet, Resend y el almacén de archivos. Pasos en `07-wallet.md`.
 - Cuenta de cobro (Mercado Pago o Stripe) y activos de Meta (página, Instagram, cuenta publicitaria).
 - Guion del video, creativos y plantillas de WhatsApp.
@@ -57,7 +58,7 @@ No hay: verificación de que el WhatsApp o el correo sean de quien los escribe, 
 
 ## «Juega y gana» en la prueba (26 nov 2026)
 
-Decisión de Jano: la prueba de 7 días incluye «Juega y gana».
+Decisión de Jano: la prueba incluye «Juega y gana» (no tiene periodo propio: va atada a `pruebaVence`, así que al pasar a 15 días también se juega 15 días).
 
 - Regla en `origenArcade` (`packages/domain/src/arcade/arcade.ts`): se juega si el Arcade está pagado (`PAGADO`) o si el club sigue antes de `pruebaVence` (`PRUEBA`), aunque haya pagado Lite antes. Si la plataforma lo apagó, la prueba no lo enciende. No se guarda nada nuevo: los clubes que ya estaban en prueba lo tienen desde que se publica.
 - En la prueba, sin permisos propios, el club usa la plantilla de la plataforma (`arcadeDelNegocio`). No aparece en Ingresos ni en la exportación: ahí solo cuenta lo pagado.

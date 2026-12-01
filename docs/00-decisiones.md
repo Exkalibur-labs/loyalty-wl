@@ -132,6 +132,16 @@ Recomendación original: C. **Decisión de Jano (15 nov): opción A.** El contra
 2. Anexo 5 y sección 2.9 del acuerdo de Apple: cláusula que nombre a Exkalibur proveedor de servicios de cada negocio y le permita custodiar su certificado.
 3. Plantillas de términos y aviso de privacidad que la plataforma genera por negocio.
 
+## 7 bis. Decisiones de lanzamiento de campañas (30 nov 2026)
+
+Decisiones de Jano para salir a Meta (y después Google) con dueños de negocio de Veracruz y Puebla. Los detalles técnicos viven en `docs/08-sitio.md` y `docs/09-asistente-y-prueba.md`.
+
+- **Prueba gratis de 15 días** (antes 7). Una sola constante (`DIAS_PRUEBA`, `packages/domain/src/alta/prueba.ts`). Solo aplica a clubes nuevos; los existentes conservan su `pruebaVence`. Precios sin cambio: $269/mes y $2,699/año, IVA incluido.
+- **WhatsApp del servicio:** +52 228 362 0264, solo desde la variable `WL_CONTACTO_WHATSAPP` (sin número escrito en el código).
+- **Páginas de entrada por giro:** `/belleza` (ahora con depilación y estudios de bienestar) y `/cafeterias` (cafeterías, panaderías, reposterías, heladerías y paleterías), con mensaje «Gánate la lealtad de tus clientes». Sin promesa de conectar con cajas registradoras. Wallet no se anuncia en estas páginas.
+- **Medición:** Meta Pixel (ya activo) y GA4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`, apagado mientras esté vacío), solo en páginas del servicio. Verificación de Google Search Console solo en la home del servicio.
+- **Origen de cada club:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` y la página de entrada se guardan en `settings.alta` al crear el club. Sin datos personales.
+
 ## 8. Fuentes
 
 - [Vercel · Multi-tenant Limits](https://vercel.com/docs/platforms/multi-tenant-platforms/limits) · [Quickstart](https://vercel.com/docs/platforms/multi-tenant-platforms/quickstart)

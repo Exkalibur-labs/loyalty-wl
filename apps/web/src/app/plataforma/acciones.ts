@@ -247,7 +247,7 @@ export async function reinvitar(_previo: EstadoFicha, form: FormData): Promise<E
   };
 }
 
-/** «extender»: siete días de prueba desde hoy (también sirve de gracia a quien no renovó). */
+/** «extender»: la prueba completa (`DIAS_PRUEBA`) desde hoy; también sirve de gracia a quien no renovó. */
 export async function prueba(form: FormData): Promise<void> {
   const sesion = await exigirPlataforma();
   const negocio = await negocioPorSlug(String(form.get('slug') ?? ''));

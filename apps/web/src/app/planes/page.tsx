@@ -7,7 +7,7 @@ import {
   enlaceWhatsApp,
   minimo,
 } from '@/components/sitio/Marco';
-import { pesos, type PrecioPeriodo } from '@wl/domain';
+import { DIAS_PRUEBA, pesos, type PrecioPeriodo } from '@wl/domain';
 
 import { PRIVADA } from '@/lib/planes';
 import { precios } from '@/lib/precios';
@@ -25,7 +25,7 @@ const planes = (lite: PrecioPeriodo) =>
     {
       nombre: 'Lite',
       precio: lite.mes !== null ? `${pesos(lite.mes)} al mes` : 'Pregúntanos',
-      nota: `${lite.anio !== null ? `o ${pesos(lite.anio)} al año. ` : ''}IVA incluido. 7 días gratis, con Juega y gana.`,
+      nota: `${lite.anio !== null ? `o ${pesos(lite.anio)} al año. ` : ''}IVA incluido. ${DIAS_PRUEBA} días gratis, con Juega y gana.`,
       oscuro: false,
       incluye: [
         'club-lealtad.com/tu-negocio',

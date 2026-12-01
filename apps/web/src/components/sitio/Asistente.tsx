@@ -10,11 +10,20 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from 'react';
-import { COMBINACIONES, girosOrdenados, type CombinacionMarca, type GrupoGiro } from '@wl/domain';
+import {
+  CLAVES_UTM,
+  COMBINACIONES,
+  DIAS_PRUEBA,
+  girosOrdenados,
+  type CombinacionMarca,
+  type GrupoGiro,
+  type OrigenDeCampana,
+} from '@wl/domain';
 
 import { crearClub, type EstadoAlta } from '@/app/empezar/acciones';
 import { ImagenIlegible, prepararLogo, type LogoPreparado } from '@/lib/logo-en-navegador';
 import { medir } from '@/lib/medicion';
+import { origenDeLaVisita } from '@/lib/origen-visita';
 import { recargarAlTerminar } from '@/lib/recargar-al-terminar';
 
 const INICIAL: EstadoAlta = { error: null, paso: null };
@@ -44,6 +53,11 @@ const nombreDeLogo = (b: Blob) => (b.type === 'image/png' ? 'logo.png' : 'logo.j
 export function Asistente({ grupo, origen }: { grupo?: GrupoGiro; origen: string }) {
   const giros = useMemo(() => girosOrdenados(grupo), [grupo]);
   const [estado, enviar, enviando] = useActionState(crearYAbrir, INICIAL);
+
+  // Etiquetas del anuncio y página de entrada de esta visita: viajan con el alta
+  // y el servidor las guarda en el club. Se leen en el navegador al abrir.
+  const [campana, setCampana] = useState<OrigenDeCampana>({ utm: {}, entrada: '' });
+  useEffect(() => setCampana(origenDeLaVisita()), []);
 
   const [paso, setPaso] = useState<1 | 2 | 3>(1);
   const [aviso, setAviso] = useState('');
@@ -569,6 +583,10 @@ export function Asistente({ grupo, origen }: { grupo?: GrupoGiro; origen: string
       {/* Campo trampa para robots: oculto a personas y a lectores de pantalla. */}
       <input name="sitio_web" tabIndex={-1} autoComplete="off" className="oc" aria-hidden="true" />
       <input type="hidden" name="origen" value={origen} />
+      {CLAVES_UTM.map((clave) => (
+        <input key={clave} type="hidden" name={clave} value={campana.utm[clave] ?? ''} />
+      ))}
+      <input type="hidden" name="entrada" value={campana.entrada} />
 
       {error ? (
         <p className="er" role="alert">
@@ -603,7 +621,9 @@ export function Asistente({ grupo, origen }: { grupo?: GrupoGiro; origen: string
           {creando ? 'Creando tu club…' : 'Crear mi club gratis'}
         </button>
       )}
-      {ofrecerEntrar ? null : <span className="sm2">7 días gratis. Sin tarjeta bancaria.</span>}
+      {ofrecerEntrar ? null : (
+        <span className="sm2">{DIAS_PRUEBA} días gratis. Sin tarjeta bancaria.</span>
+      )}
     </form>
   );
 }

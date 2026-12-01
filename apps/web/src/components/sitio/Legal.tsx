@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { MEDICION_ACTIVA } from '@/lib/medicion';
+import { MEDICION_GOOGLE, MEDICION_META } from '@/lib/medicion';
 
 /**
  * Titular del servicio club-lealtad y piezas de sus páginas legales
@@ -8,9 +8,10 @@ import { MEDICION_ACTIVA } from '@/lib/medicion';
  *
  * **Plantillas para revisión de abogado.** Describen lo que la plataforma
  * hace hoy con los datos y las reglas comerciales que Jano decidió el 21 de
- * noviembre de 2026. Si cambia una regla (precio, prueba, borrado) o se suma
- * un proveedor o una medición (pixel de Meta), hay que actualizar el texto y
- * la fecha de `VERSION_LEGAL`.
+ * noviembre de 2026 y el 30 de noviembre (prueba de 15 días). Si cambia una
+ * regla (precio, prueba, borrado) o se suma un proveedor o una medición (pixel
+ * de Meta, Google Analytics), hay que actualizar el texto y la fecha de
+ * `VERSION_LEGAL`.
  */
 
 export const TITULAR = {
@@ -22,17 +23,24 @@ export const TITULAR = {
 } as const;
 
 /**
- * Fecha de la versión vigente de términos y aviso. Con el pixel de Meta
- * encendido el aviso cambia (apartados 3, 5 y 8), así que la versión también.
- * `FECHA_MEDICION` es el día en que se encendió: si el texto de la medición
- * cambia, se actualiza aquí.
+ * Fecha de la versión vigente de términos y aviso. Con una medición de
+ * terceros encendida el aviso cambia (apartados 2, 3, 5 y 8), así que la
+ * versión también. `FECHA_MEDICION` es el día en que se encendió el pixel de
+ * Meta y `FECHA_GOOGLE` el de Google Analytics: si el texto de una medición
+ * cambia, se actualiza su fecha aquí.
+ *
+ * Con solo Meta la versión sigue siendo la del 23 de noviembre: los clubes ya
+ * creados guardaron esa cadena como el aviso que aceptaron.
  */
 const FECHA_BASE = '21 de noviembre de 2026';
 const FECHA_MEDICION = '23 de noviembre de 2026';
+const FECHA_GOOGLE = '1 de diciembre de 2026';
 
-export const VERSION_LEGAL = MEDICION_ACTIVA
-  ? `${FECHA_MEDICION}, con medición de Meta`
-  : FECHA_BASE;
+export const VERSION_LEGAL = MEDICION_GOOGLE
+  ? `${FECHA_GOOGLE}, con medición de ${MEDICION_META ? 'Meta y Google' : 'Google'}`
+  : MEDICION_META
+    ? `${FECHA_MEDICION}, con medición de Meta`
+    : FECHA_BASE;
 
 export function Documento({
   titulo,
