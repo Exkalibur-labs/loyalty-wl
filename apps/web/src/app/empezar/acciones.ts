@@ -20,6 +20,9 @@ import {
   esPrefijoCodigo,
   giroPorId,
   leerColoresMarca,
+  origenDeCampana,
+  origenParaGuardar,
+  resumenDeCampana,
   vencimientoDePrueba,
   type ColoresMarca,
 } from '@wl/domain';
@@ -156,6 +159,8 @@ export async function crearClub(_previo: EstadoAlta, form: FormData): Promise<Es
   const clave = aSlug(premio).replace(/-/g, '_').toUpperCase().slice(0, 40) || 'PREMIO';
 
   const origen = t('origen').slice(0, 20);
+  // Etiquetas del anuncio y página de entrada: dato del navegador, se limpia aquí.
+  const campana = origenDeCampana((k) => form.get(k));
   const pruebaVence = vencimientoDePrueba();
   const r = await crearNegocio({
     slug,
@@ -176,6 +181,7 @@ export async function crearClub(_previo: EstadoAlta, form: FormData): Promise<Es
         correo,
         whatsapp,
         origen,
+        ...origenParaGuardar(campana),
         legal: VERSION_LEGAL,
         ...(red ? { red } : {}),
       },
@@ -235,10 +241,13 @@ export async function crearClub(_previo: EstadoAlta, form: FormData): Promise<Es
 
   // Aviso a Exkalibur. Si el correo no está configurado, queda en el registro
   // del servidor y el club aparece en /plataforma de todos modos.
-  console.warn(`[alta] club nuevo: ${slug} (${giro.id}, ${origen || 'sin origen'})`);
+  const deCampana = resumenDeCampana(campana.utm);
+  console.warn(
+    `[alta] club nuevo: ${slug} (${giro.id}, ${origen || 'sin origen'}${deCampana ? `, campaña: ${deCampana}` : ''})`,
+  );
   const avisos = process.env.WL_AVISOS_CORREO?.trim();
   if (avisos) {
-    const texto = `Club nuevo en prueba: ${nombre} (${giro.nombre}).\nDueño: ${duenio}\nDirección: /${slug}\nWhatsApp: +${whatsapp}\nCorreo: ${correo}\nOrigen: ${origen || 'sin dato'}`;
+    const texto = `Club nuevo en prueba: ${nombre} (${giro.nombre}).\nDueño: ${duenio}\nDirección: /${slug}\nWhatsApp: +${whatsapp}\nCorreo: ${correo}\nOrigen: ${origen || 'sin dato'}\nCampaña: ${deCampana || 'sin etiquetas'}${campana.entrada ? `\nEntró por: ${campana.entrada}` : ''}`;
     try {
       await enviarCorreo({
         para: avisos,

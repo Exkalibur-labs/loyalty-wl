@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { DIAS_PRUEBA } from '@wl/domain';
+
 import { qrSvg } from '@/lib/lealtad/qr';
 import { precios, textoPrecio } from '@/lib/precios';
 
@@ -253,7 +255,7 @@ export async function Inicio() {
               <Link href="/empezar" className="btn">
                 Crea tu club gratis
               </Link>
-              <b style={{ fontSize: 15 }}>7 días gratis</b>
+              <b style={{ fontSize: 15 }}>{DIAS_PRUEBA} días gratis</b>
             </div>
             <div className="wal">
               <span>
@@ -536,7 +538,7 @@ export async function Inicio() {
               </summary>
               <p>
                 {lite ? `Lite cuesta ${lite}, con IVA.` : 'Pregúntanos por WhatsApp.'} Los primeros
-                7 días son gratis.
+                {DIAS_PRUEBA} días son gratis.
               </p>
             </details>
           </div>

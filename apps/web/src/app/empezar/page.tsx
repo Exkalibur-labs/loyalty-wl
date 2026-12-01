@@ -1,3 +1,5 @@
+import { DIAS_PRUEBA } from '@wl/domain';
+
 import { PaginaAlta } from '@/components/sitio/PaginaAlta';
 import { exigirSitioDelServicio, metadatosDelSitio } from '@/lib/sitio';
 
@@ -5,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = metadatosDelSitio(
   'Crea tu club gratis',
-  'Crea en minutos la tarjeta de cliente frecuente de tu negocio. Tus clientes la guardan en su celular. 7 días gratis.',
+  `Crea en minutos la tarjeta de cliente frecuente de tu negocio. Tus clientes la guardan en su celular. ${DIAS_PRUEBA} días gratis.`,
 );
 
 export default async function Empezar() {

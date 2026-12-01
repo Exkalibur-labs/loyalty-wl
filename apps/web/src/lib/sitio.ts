@@ -27,6 +27,19 @@ function baseDelSitio(): URL | undefined {
 }
 
 /**
+ * Código de verificación de Google Search Console del sitio (etiqueta
+ * `<meta name="google-site-verification">`). Es público por diseño. Solo lo
+ * lleva el inicio del servicio (`app/page.tsx`): ni las demás páginas del
+ * sitio ni, desde luego, tarjetas y paneles de los clubes.
+ */
+export const VERIFICACION_GOOGLE = 'caYIW_l3rTnGJD_rPEs2p5k8j_k9H7lRYTJc312I54g';
+
+/** Añade la verificación de Search Console a los metadatos del inicio del servicio. */
+export function conVerificacionGoogle(metadatos: Metadata): Metadata {
+  return { ...metadatos, verification: { ...metadatos.verification, google: VERIFICACION_GOOGLE } };
+}
+
+/**
  * Metadatos de una página del sitio. A diferencia de tarjetas y paneles, sí se
  * indexa. Lleva la marca de club-lealtad (favicon, ícono e imagen al compartir);
  * las tarjetas y paneles de cada negocio llevan la del negocio.
@@ -53,7 +66,7 @@ export function metadatosDelSitio(titulo: string, descripcion: string): Metadata
       description: descripcion,
       images: [
         {
-          url: '/club-lealtad-compartir-2.png',
+          url: '/club-lealtad-compartir-3.png',
           width: 1200,
           height: 630,
           alt: 'club-lealtad: Gánate la lealtad de tus clientes',

@@ -4,6 +4,14 @@
  * su club y después desde su panel.
  */
 
+/**
+ * Familias de giro, una por página de entrada de la campaña:
+ * - `belleza`: belleza y bienestar (`/belleza`).
+ * - `cafe`: comida y bebida de visita frecuente (`/cafeterias`). El id se queda
+ *   en `cafe` por compatibilidad; ya incluye panaderías, reposterías, heladerías
+ *   y paleterías.
+ * - `otro`: el resto.
+ */
 export type GrupoGiro = 'belleza' | 'cafe' | 'otro';
 
 export interface Giro {
@@ -55,6 +63,22 @@ export const GIROS: readonly Giro[] = [
     combinaciones: BELLEZA,
   },
   {
+    id: 'depilacion',
+    nombre: 'Depilación',
+    grupo: 'belleza',
+    sellos: 5,
+    premio: '50% en tu siguiente sesión',
+    combinaciones: BELLEZA,
+  },
+  {
+    id: 'bienestar',
+    nombre: 'Estudio de bienestar (pilates, yoga)',
+    grupo: 'belleza',
+    sellos: 8,
+    premio: 'Una clase gratis',
+    combinaciones: BELLEZA,
+  },
+  {
     id: 'cafeteria',
     nombre: 'Cafetería',
     grupo: 'cafe',
@@ -76,6 +100,22 @@ export const GIROS: readonly Giro[] = [
     grupo: 'cafe',
     sellos: 5,
     premio: 'Una pieza gratis',
+    combinaciones: CAFE,
+  },
+  {
+    id: 'heladeria',
+    nombre: 'Heladería',
+    grupo: 'cafe',
+    sellos: 6,
+    premio: 'Un helado gratis',
+    combinaciones: CAFE,
+  },
+  {
+    id: 'paleteria',
+    nombre: 'Paletería',
+    grupo: 'cafe',
+    sellos: 6,
+    premio: 'Una paleta gratis',
     combinaciones: CAFE,
   },
   {

@@ -67,6 +67,9 @@ const TRAZOS = {
   papel: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
   sobre: 'M3.5 6h17v12h-17zM3.5 6.5l8.5 7 8.5-7',
   candado: 'M6 11h12v9.5H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 15v2',
+  helado: 'M7.5 11.5a4.5 4.5 0 1 1 9 0zM8 11.5L12 21l4-9.5M10.5 14.5l1.5 3.5',
+  paletaHelada:
+    'M6.5 12V8.5a5.5 5.5 0 0 1 11 0V12a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 12zM12 13.5V21',
 } as const;
 
 export type NombreIconoSitio = keyof typeof TRAZOS;
@@ -126,6 +129,9 @@ export function Burbuja({
  * página puede pasar el suyo cuando quiera otro.
  */
 const PISTAS: readonly [RegExp, NombreIconoSitio][] = [
+  [/paleter/i, 'paletaHelada'],
+  [/helad|nieve/i, 'helado'],
+  [/yoga|pilates|bienestar|depila/i, 'hoja'],
   [/cafeter|caf[eé]\b/i, 'taza'],
   [/panad|pan\b|concha/i, 'pan'],
   [/taquer|taco/i, 'taco'],

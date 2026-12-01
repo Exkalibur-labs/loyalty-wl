@@ -6,7 +6,8 @@ import { IsotipoClub } from '@/components/ClubLealtad';
 import { enlaceWhatsAppServicio } from '@/lib/contacto';
 
 import { Burbuja, IconoSitio, iconoPara, type NombreIconoSitio } from './Iconos';
-import { PixelMeta } from './Medicion';
+import { MedirPagina } from './Medicion';
+import { RegistrarOrigen } from './Origen';
 import { minimo } from './medidas';
 import '@fontsource-variable/dm-sans';
 import './sitio.css';
@@ -25,7 +26,7 @@ export const PAGINAS = [
   { ruta: '/guia', nombre: 'Guía' },
 ] as const;
 
-/** WhatsApp de contacto: `WL_CONTACTO_WHATSAPP` o, si falta, el de Exkalibur. */
+/** WhatsApp de contacto del servicio: sale de `WL_CONTACTO_WHATSAPP` (ver `lib/contacto.ts`). */
 export function enlaceWhatsApp(): string {
   return enlaceWhatsAppServicio('Hola, quiero un programa de lealtad para mi negocio.');
 }
@@ -66,7 +67,8 @@ export function Marco({
 }) {
   return (
     <div className="cl">
-      <PixelMeta />
+      <MedirPagina />
+      <RegistrarOrigen />
       <CargandoAlNavegar />
       <div className="bar" aria-hidden="true" />
       <header className={compacto ? 'cab-compacta' : undefined}>
@@ -158,13 +160,16 @@ const GIROS = [
   'Escuelas de arte',
 ];
 
-/** Cinta de giros que corre sola y se detiene con el cursor. */
-export function Cinta() {
+/**
+ * Cinta de giros que corre sola y se detiene con el cursor. Sin `giros` lleva
+ * la lista general; las páginas de entrada por giro pasan la suya.
+ */
+export function Cinta({ giros = GIROS }: { giros?: readonly string[] } = {}) {
   return (
     <div className="mq">
       {[0, 1, 2].map((copia) => (
         <div key={copia} className="mq-t" aria-hidden={copia > 0 ? true : undefined}>
-          {GIROS.map((g) => (
+          {giros.map((g) => (
             <span key={g} className="mq-g">
               <IconoSitio nombre={iconoPara(g)} tam={30} className="mq-i" />
               <span>{g}</span>

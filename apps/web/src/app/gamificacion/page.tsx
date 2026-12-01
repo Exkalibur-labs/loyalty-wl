@@ -1,4 +1,4 @@
-import { JUEGOS } from '@wl/domain';
+import { DIAS_PRUEBA, JUEGOS } from '@wl/domain';
 
 import { ArcadeDemo } from '@/components/sitio/ArcadeDemo';
 import { Burbuja, type NombreIconoSitio } from '@/components/sitio/Iconos';
@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = metadatosDelSitio(
   'Juega y gana',
-  'Juegos de habilidad dentro de la tarjeta de tus clientes, con tus productos y tus colores. Completan retos y ganan promociones que cobras en caja. Gratis en la prueba de 7 días; después, servicio adicional para Lite y Privada.',
+  `Juegos de habilidad dentro de la tarjeta de tus clientes, con tus productos y tus colores. Completan retos y ganan promociones que cobras en caja. Gratis en la prueba de ${DIAS_PRUEBA} días; después, servicio adicional para Lite y Privada.`,
 );
 
 /** Un ícono distinto por juego para que la lista no se vea repetida. */
@@ -206,7 +206,7 @@ export default async function JuegaYGana() {
       <Seccion separacion={28}>
         <h2 className="d h2 rise">Cuánto cuesta</h2>
         <p className="lead">
-          Viene incluido en los 7 días de prueba de tu club.{' '}
+          Viene incluido en los {DIAS_PRUEBA} días de prueba de tu club.{' '}
           {precio
             ? `Para seguir después, cuesta ${precio}, además de tu plan.`
             : 'Para seguir después, es un servicio adicional a tu plan: pregúntanos el precio por WhatsApp.'}{' '}

@@ -98,6 +98,11 @@ export async function GET(request: Request): Promise<Response> {
         'Correo del alta',
         'Giro',
         'Llegó desde',
+        'Entró por',
+        'Campaña: fuente (utm_source)',
+        'Campaña: medio (utm_medium)',
+        'Campaña: nombre (utm_campaign)',
+        'Campaña: contenido (utm_content)',
       ],
       negocios.map((f) => {
         const { negocio } = f;
@@ -126,6 +131,11 @@ export async function GET(request: Request): Promise<Response> {
           a.alta?.correo ?? '',
           a.alta?.giro ?? '',
           a.alta?.origen ?? '',
+          a.alta?.entrada ?? '',
+          a.alta?.utm?.utm_source ?? '',
+          a.alta?.utm?.utm_medium ?? '',
+          a.alta?.utm?.utm_campaign ?? '',
+          a.alta?.utm?.utm_content ?? '',
         ];
       }),
     ),

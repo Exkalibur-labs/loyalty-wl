@@ -23,7 +23,7 @@ export const ACCIONES: Readonly<Record<string, string>> = {
   'club.suspender': 'Suspendió un club',
   'club.reactivar': 'Reactivó un club',
   'club.modalidad': 'Cambió la modalidad',
-  'club.prueba': 'Dio 7 días de prueba',
+  'club.prueba': 'Dio prueba gratis',
   'club.pago': 'Registró un pago',
   'club.pago_anulado': 'Anuló un pago',
   'club.borrar': 'Borró un club',

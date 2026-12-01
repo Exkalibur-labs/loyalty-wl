@@ -11,7 +11,14 @@
  * activo sin límite.
  */
 
-export const DIAS_PRUEBA = 7;
+/**
+ * Días de la prueba gratis de un club nuevo. **Única fuente**: la fecha de fin
+ * se calcula con ella al crear el club (`vencimientoDePrueba`) y todos los
+ * textos del sitio, el panel y los términos la leen de aquí. Cambiarla solo
+ * afecta a clubes que se creen después: cada club guarda su propia fecha de fin
+ * (`ajustes.pruebaVence`) y esa no se recalcula.
+ */
+export const DIAS_PRUEBA = 15;
 /** Tarjetas que admite un club mientras está en prueba. */
 export const TOPE_TARJETAS_PRUEBA = 200;
 /** Días que se conservan las tarjetas de un club pausado antes de borrarlo. */
@@ -104,7 +111,7 @@ export function finDePeriodoPagado(
 
 /** Vencimiento de una prueba que empieza en `inicio`. */
 export function vencimientoDePrueba(inicio: Date = new Date()): string {
-  return new Date(inicio.getTime() + DIAS_PRUEBA * 24 * 60 * 60 * 1000).toISOString();
+  return new Date(inicio.getTime() + DIAS_PRUEBA * DIA).toISOString();
 }
 
 /** Días completos que le quedan a la prueba; 0 si ya venció o no hay prueba. */

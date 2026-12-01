@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { pesos } from '@wl/domain';
+import { DIAS_PRUEBA, pesos } from '@wl/domain';
 
 import { Apartado, Correo, Documento, TITULAR } from '@/components/sitio/Legal';
 import { Marco, enlaceWhatsApp } from '@/components/sitio/Marco';
@@ -76,8 +76,8 @@ export default async function Terminos() {
         <Apartado titulo="4. Prueba gratis">
           <ul>
             <li>
-              Dura 7 días naturales desde que creas tu club, incluye todo Lite y el servicio
-              adicional «Juega y gana», y no pide tarjeta bancaria.
+              Dura {DIAS_PRUEBA} días naturales desde que creas tu club, incluye todo Lite y el
+              servicio adicional «Juega y gana», y no pide tarjeta bancaria.
             </li>
             <li>
               Durante la prueba: una sucursal y hasta 200 tarjetas. Un club por correo y por

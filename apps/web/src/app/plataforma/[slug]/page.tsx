@@ -13,9 +13,11 @@ import {
   usoDeClubes,
 } from '@wl/database';
 import {
+  DIAS_PRUEBA,
   TEXTO_MOTIVO,
   diasEnPausa,
   diasRestantesDePrueba,
+  resumenDeCampana,
   fechaDeBorrado,
   motivoDeLlamada,
   origenArcade,
@@ -154,7 +156,10 @@ export default async function NegocioPage({
             </p>
             {alta && (
               <p className="text-[15px] text-muted">
-                Alta desde /{alta.origen || 'empezar'} · giro: {alta.giro} · {alta.correo} ·{' '}
+                Alta desde /{alta.origen || 'empezar'}
+                {alta.entrada ? ` (entró por ${alta.entrada})` : ''}
+                {resumenDeCampana(alta.utm) ? ` · campaña: ${resumenDeCampana(alta.utm)}` : ''} ·
+                giro: {alta.giro} · {alta.correo} ·{' '}
                 <a
                   href={`https://wa.me/${alta.whatsapp}`}
                   className="text-ink underline underline-offset-4"
@@ -168,13 +173,13 @@ export default async function NegocioPage({
             <form action={prueba}>
               <input type="hidden" name="slug" value={negocio.slug} />
               <button type="submit" className={BOTON}>
-                Dar 7 días de prueba desde hoy
+                Dar {DIAS_PRUEBA} días de prueba desde hoy
               </button>
             </form>
             <p className="max-w-prose text-[13px] text-muted">
               Cada pago suma un mes o un año a partir del fin del periodo pagado (o de hoy, si ya
-              venció) y queda en Ingresos. Dar 7 días quita el periodo pagado y deja el club en
-              prueba.
+              venció) y queda en Ingresos. Dar {DIAS_PRUEBA} días quita el periodo pagado y deja el
+              club en prueba.
             </p>
           </section>
         )}

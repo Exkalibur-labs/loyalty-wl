@@ -6,16 +6,21 @@ import { PROGRAMA_BASE } from '@wl/domain';
 import { InicioNegocio } from '@/components/inicio/InicioNegocio';
 import { Inicio as InicioDelServicio } from '@/components/sitio/Inicio';
 import { negocioDeLaPeticion, ruta } from '@/lib/negocio';
-import { metadatosDelSitio } from '@/lib/sitio';
+import { conVerificacionGoogle, metadatosDelSitio } from '@/lib/sitio';
 
 export const dynamic = 'force-dynamic';
 
-/** La página del servicio sí se indexa; las de los negocios siguen sin indexarse. */
+/**
+ * La página del servicio sí se indexa; las de los negocios siguen sin indexarse.
+ * Solo el inicio del servicio lleva la verificación de Google Search Console.
+ */
 export async function generateMetadata(): Promise<Metadata> {
   if (await negocioDeLaPeticion()) return {};
-  return metadatosDelSitio(
-    'Club de lealtad para tu negocio',
-    'Gánate la lealtad de tus clientes: la tarjeta de sellos de tu negocio en la Wallet de su celular, con juegos que dan cupones y novedades para tu club.',
+  return conVerificacionGoogle(
+    metadatosDelSitio(
+      'Club de lealtad para tu negocio',
+      'Gánate la lealtad de tus clientes: la tarjeta de sellos de tu negocio en la Wallet de su celular, con juegos que dan cupones y novedades para tu club.',
+    ),
   );
 }
 
