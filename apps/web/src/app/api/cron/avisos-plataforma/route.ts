@@ -19,13 +19,18 @@ function autorizado(req: Request): boolean {
 }
 
 /**
- * Cada 15 minutos: manda los avisos a dueños programados que ya tocan. Cada
+ * Tres veces al día (ver vercel.json): manda los avisos a dueños programados que ya tocan. Cada
  * aviso lo toma una sola corrida (pasa a ENVIANDO en la misma sentencia) y
  * calcula su audiencia en ese momento.
  */
 export async function GET(req: Request) {
   if (!autorizado(req)) return NextResponse.json({ ok: false }, { status: 401 });
+  // Apagable en dev para que Neon pueda dormir; sin la variable no cambia nada.
+  if (process.env.CRON_AVISOS_DISABLED === 'true') {
+    return NextResponse.json({ ok: true, avisos: 0, omitido: true });
+  }
   const ids = await tomarAvisosQueTocan();
+  if (ids.length === 0) return NextResponse.json({ ok: true, avisos: 0, resultado: {} });
   const resultado: Record<string, unknown> = {};
   for (const id of ids) {
     try {
